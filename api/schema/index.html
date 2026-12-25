@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -12,6 +14,10 @@
         <meta name="author" content="Allan Galarza">
       
       
+        <link rel="canonical" href="https://galarzaa90.github.io/tibiawiki-sql/api/schema/">
+      
+      
+      
       
         <link rel="prev" href="../parsers/">
       
@@ -23,7 +29,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="zensical-0.1.8">
     
     
       
@@ -31,10 +37,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -48,14 +60,12 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
-    
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -76,14 +86,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#tibiawikisql.schema" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -98,12 +105,13 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="TibiaWikiSQL" class="md-header__button md-logo" aria-label="TibiaWikiSQL" data-md-component="logo">
       
-  <img src="../../images/logo.gif" alt="logo">
+  <img src="../../images/logo.gif" alt="TibiaWikiSQL">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -167,62 +175,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
-            
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
-          </a>
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/Galarzaa90/tibiawiki-sql" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     Galarzaa90/tibiawiki-sql
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
     
@@ -237,11 +212,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../.." class="md-tabs__link">
           
-  
   
   Home
 
@@ -259,11 +236,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../api/" class="md-tabs__link">
           
-  
   
   API Reference
 
@@ -303,7 +282,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="TibiaWikiSQL" class="md-nav__button md-logo" aria-label="TibiaWikiSQL" data-md-component="logo">
       
-  <img src="../../images/logo.gif" alt="logo">
+  <img src="../../images/logo.gif" alt="TibiaWikiSQL">
 
     </a>
     TibiaWikiSQL
@@ -313,7 +292,7 @@
       <a href="https://github.com/Galarzaa90/tibiawiki-sql" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
   </div>
   <div class="md-source__repository">
     Galarzaa90/tibiawiki-sql
@@ -351,8 +330,7 @@
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -362,19 +340,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Home
-  
+  Home
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -387,8 +365,7 @@
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -399,10 +376,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -415,8 +392,7 @@
   <span class="md-ellipsis">
     
   
-    Introduction
-  
+  Introduction
 
     
   </span>
@@ -427,10 +403,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -443,8 +419,7 @@
   <span class="md-ellipsis">
     
   
-    Changelog
-  
+  Changelog
 
     
   </span>
@@ -455,10 +430,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -471,8 +446,7 @@
   <span class="md-ellipsis">
     
   
-    Database Schema
-  
+  Database Schema
 
     
   </span>
@@ -483,10 +457,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -525,8 +500,7 @@
   <span class="md-ellipsis">
     
   
-    API Reference
-  
+  API Reference
 
     
   </span>
@@ -536,19 +510,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    API Reference
-  
+  API Reference
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -561,8 +535,7 @@
   <span class="md-ellipsis">
     
   
-    TibiaWiki API
-  
+  TibiaWiki API
 
     
   </span>
@@ -573,10 +546,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -589,8 +562,7 @@
   <span class="md-ellipsis">
     
   
-    Database
-  
+  Database
 
     
   </span>
@@ -601,10 +573,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -617,8 +589,7 @@
   <span class="md-ellipsis">
     
   
-    Generation
-  
+  Generation
 
     
   </span>
@@ -629,10 +600,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -645,8 +616,7 @@
   <span class="md-ellipsis">
     
   
-    Errors
-  
+  Errors
 
     
   </span>
@@ -657,10 +627,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -687,8 +657,7 @@
   <span class="md-ellipsis">
     
   
-    Models
-  
+  Models
 
     
   </span>
@@ -698,19 +667,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Models
-  
+  Models
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -723,8 +692,7 @@
   <span class="md-ellipsis">
     
   
-    Package Index
-  
+  Package Index
 
     
   </span>
@@ -735,10 +703,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -751,8 +719,7 @@
   <span class="md-ellipsis">
     
   
-    Base
-  
+  Base
 
     
   </span>
@@ -763,10 +730,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -779,8 +746,7 @@
   <span class="md-ellipsis">
     
   
-    Achievement
-  
+  Achievement
 
     
   </span>
@@ -791,10 +757,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -807,8 +773,7 @@
   <span class="md-ellipsis">
     
   
-    Book
-  
+  Book
 
     
   </span>
@@ -819,10 +784,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -835,8 +800,7 @@
   <span class="md-ellipsis">
     
   
-    Charm
-  
+  Charm
 
     
   </span>
@@ -847,10 +811,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -863,8 +827,7 @@
   <span class="md-ellipsis">
     
   
-    Creature
-  
+  Creature
 
     
   </span>
@@ -875,10 +838,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -891,8 +854,7 @@
   <span class="md-ellipsis">
     
   
-    House
-  
+  House
 
     
   </span>
@@ -903,10 +865,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -919,8 +881,7 @@
   <span class="md-ellipsis">
     
   
-    Imbuement
-  
+  Imbuement
 
     
   </span>
@@ -931,10 +892,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -947,8 +908,7 @@
   <span class="md-ellipsis">
     
   
-    Item
-  
+  Item
 
     
   </span>
@@ -959,10 +919,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -975,8 +935,7 @@
   <span class="md-ellipsis">
     
   
-    Mount
-  
+  Mount
 
     
   </span>
@@ -987,10 +946,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1003,8 +962,7 @@
   <span class="md-ellipsis">
     
   
-    Npc
-  
+  Npc
 
     
   </span>
@@ -1015,10 +973,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1031,8 +989,7 @@
   <span class="md-ellipsis">
     
   
-    Outfit
-  
+  Outfit
 
     
   </span>
@@ -1043,10 +1000,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1059,8 +1016,7 @@
   <span class="md-ellipsis">
     
   
-    Quest
-  
+  Quest
 
     
   </span>
@@ -1071,10 +1027,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1087,8 +1043,7 @@
   <span class="md-ellipsis">
     
   
-    Spell
-  
+  Spell
 
     
   </span>
@@ -1099,10 +1054,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1115,8 +1070,7 @@
   <span class="md-ellipsis">
     
   
-    Update
-  
+  Update
 
     
   </span>
@@ -1127,10 +1081,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1143,8 +1097,7 @@
   <span class="md-ellipsis">
     
   
-    World
-  
+  World
 
     
   </span>
@@ -1155,18 +1108,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1179,8 +1133,7 @@
   <span class="md-ellipsis">
     
   
-    Parsers
-  
+  Parsers
 
     
   </span>
@@ -1191,10 +1144,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -1203,7 +1156,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
       
@@ -1214,8 +1167,7 @@
   <span class="md-ellipsis">
     
   
-    Schema
-  
+  Schema
 
     
   </span>
@@ -1225,15 +1177,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Schema
-  
+  Schema
 
     
   </span>
@@ -1244,23 +1195,24 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#tibiawikisql.schema" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         schema
-      
+      </span>
     </span>
   </a>
   
@@ -1270,9 +1222,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.AchievementTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         AchievementTable
-      
+      </span>
     </span>
   </a>
   
@@ -1281,9 +1233,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.CharmTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CharmTable
-      
+      </span>
     </span>
   </a>
   
@@ -1292,9 +1244,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.CreatureTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CreatureTable
-      
+      </span>
     </span>
   </a>
   
@@ -1303,9 +1255,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.CreatureAbilityTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CreatureAbilityTable
-      
+      </span>
     </span>
   </a>
   
@@ -1314,9 +1266,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.CreatureMaxDamageTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CreatureMaxDamageTable
-      
+      </span>
     </span>
   </a>
   
@@ -1325,9 +1277,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.CreatureSoundTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CreatureSoundTable
-      
+      </span>
     </span>
   </a>
   
@@ -1336,9 +1288,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ItemTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ItemTable
-      
+      </span>
     </span>
   </a>
   
@@ -1347,9 +1299,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ItemSoundTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ItemSoundTable
-      
+      </span>
     </span>
   </a>
   
@@ -1358,9 +1310,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ItemStoreOfferTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ItemStoreOfferTable
-      
+      </span>
     </span>
   </a>
   
@@ -1369,9 +1321,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ItemProficiencyPerkTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ItemProficiencyPerkTable
-      
+      </span>
     </span>
   </a>
   
@@ -1380,9 +1332,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.CreatureDropTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CreatureDropTable
-      
+      </span>
     </span>
   </a>
   
@@ -1391,9 +1343,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ItemAttributeTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ItemAttributeTable
-      
+      </span>
     </span>
   </a>
   
@@ -1402,9 +1354,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.BookTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         BookTable
-      
+      </span>
     </span>
   </a>
   
@@ -1413,9 +1365,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.DatabaseInfoTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         DatabaseInfoTable
-      
+      </span>
     </span>
   </a>
   
@@ -1424,9 +1376,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.HouseTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         HouseTable
-      
+      </span>
     </span>
   </a>
   
@@ -1435,9 +1387,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ImbuementTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ImbuementTable
-      
+      </span>
     </span>
   </a>
   
@@ -1446,9 +1398,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ImbuementMaterialTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ImbuementMaterialTable
-      
+      </span>
     </span>
   </a>
   
@@ -1457,9 +1409,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ItemKeyTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ItemKeyTable
-      
+      </span>
     </span>
   </a>
   
@@ -1468,9 +1420,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.MapTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         MapTable
-      
+      </span>
     </span>
   </a>
   
@@ -1479,9 +1431,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.SpellTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         SpellTable
-      
+      </span>
     </span>
   </a>
   
@@ -1490,9 +1442,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.NpcTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         NpcTable
-      
+      </span>
     </span>
   </a>
   
@@ -1501,9 +1453,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.NpcJobTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         NpcJobTable
-      
+      </span>
     </span>
   </a>
   
@@ -1512,9 +1464,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.NpcRaceTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         NpcRaceTable
-      
+      </span>
     </span>
   </a>
   
@@ -1523,9 +1475,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.NpcBuyingTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         NpcBuyingTable
-      
+      </span>
     </span>
   </a>
   
@@ -1534,9 +1486,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.NpcSellingTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         NpcSellingTable
-      
+      </span>
     </span>
   </a>
   
@@ -1545,9 +1497,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.NpcDestinationTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         NpcDestinationTable
-      
+      </span>
     </span>
   </a>
   
@@ -1556,9 +1508,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.OutfitTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         OutfitTable
-      
+      </span>
     </span>
   </a>
   
@@ -1567,9 +1519,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.OutfitImageTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         OutfitImageTable
-      
+      </span>
     </span>
   </a>
   
@@ -1578,9 +1530,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.QuestTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         QuestTable
-      
+      </span>
     </span>
   </a>
   
@@ -1589,9 +1541,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.OutfitQuestTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         OutfitQuestTable
-      
+      </span>
     </span>
   </a>
   
@@ -1601,9 +1553,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         get_list_by_outfit_id
-      
+      </span>
     </span>
   </a>
   
@@ -1617,9 +1569,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.QuestDangerTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         QuestDangerTable
-      
+      </span>
     </span>
   </a>
   
@@ -1629,9 +1581,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         get_list_by_quest_id
-      
+      </span>
     </span>
   </a>
   
@@ -1645,9 +1597,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.QuestRewardTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         QuestRewardTable
-      
+      </span>
     </span>
   </a>
   
@@ -1657,9 +1609,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         get_list_by_item_id
-      
+      </span>
     </span>
   </a>
   
@@ -1668,9 +1620,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         get_list_by_quest_id
-      
+      </span>
     </span>
   </a>
   
@@ -1684,9 +1636,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.RashidPositionTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         RashidPositionTable
-      
+      </span>
     </span>
   </a>
   
@@ -1695,9 +1647,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.WorldTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         WorldTable
-      
+      </span>
     </span>
   </a>
   
@@ -1706,9 +1658,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.MountTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         MountTable
-      
+      </span>
     </span>
   </a>
   
@@ -1717,9 +1669,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.UpdateTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         UpdateTable
-      
+      </span>
     </span>
   </a>
   
@@ -1728,9 +1680,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.create_tables" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         create_tables
-      
+      </span>
     </span>
   </a>
   
@@ -1748,10 +1700,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1764,8 +1716,7 @@
   <span class="md-ellipsis">
     
   
-    Utilities
-  
+  Utilities
 
     
   </span>
@@ -1776,10 +1727,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1795,26 +1747,38 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#tibiawikisql.schema" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         schema
-      
+      </span>
     </span>
   </a>
   
@@ -1824,9 +1788,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.AchievementTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         AchievementTable
-      
+      </span>
     </span>
   </a>
   
@@ -1835,9 +1799,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.CharmTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CharmTable
-      
+      </span>
     </span>
   </a>
   
@@ -1846,9 +1810,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.CreatureTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CreatureTable
-      
+      </span>
     </span>
   </a>
   
@@ -1857,9 +1821,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.CreatureAbilityTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CreatureAbilityTable
-      
+      </span>
     </span>
   </a>
   
@@ -1868,9 +1832,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.CreatureMaxDamageTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CreatureMaxDamageTable
-      
+      </span>
     </span>
   </a>
   
@@ -1879,9 +1843,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.CreatureSoundTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CreatureSoundTable
-      
+      </span>
     </span>
   </a>
   
@@ -1890,9 +1854,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ItemTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ItemTable
-      
+      </span>
     </span>
   </a>
   
@@ -1901,9 +1865,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ItemSoundTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ItemSoundTable
-      
+      </span>
     </span>
   </a>
   
@@ -1912,9 +1876,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ItemStoreOfferTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ItemStoreOfferTable
-      
+      </span>
     </span>
   </a>
   
@@ -1923,9 +1887,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ItemProficiencyPerkTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ItemProficiencyPerkTable
-      
+      </span>
     </span>
   </a>
   
@@ -1934,9 +1898,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.CreatureDropTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         CreatureDropTable
-      
+      </span>
     </span>
   </a>
   
@@ -1945,9 +1909,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ItemAttributeTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ItemAttributeTable
-      
+      </span>
     </span>
   </a>
   
@@ -1956,9 +1920,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.BookTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         BookTable
-      
+      </span>
     </span>
   </a>
   
@@ -1967,9 +1931,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.DatabaseInfoTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         DatabaseInfoTable
-      
+      </span>
     </span>
   </a>
   
@@ -1978,9 +1942,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.HouseTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         HouseTable
-      
+      </span>
     </span>
   </a>
   
@@ -1989,9 +1953,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ImbuementTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ImbuementTable
-      
+      </span>
     </span>
   </a>
   
@@ -2000,9 +1964,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ImbuementMaterialTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ImbuementMaterialTable
-      
+      </span>
     </span>
   </a>
   
@@ -2011,9 +1975,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.ItemKeyTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         ItemKeyTable
-      
+      </span>
     </span>
   </a>
   
@@ -2022,9 +1986,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.MapTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         MapTable
-      
+      </span>
     </span>
   </a>
   
@@ -2033,9 +1997,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.SpellTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         SpellTable
-      
+      </span>
     </span>
   </a>
   
@@ -2044,9 +2008,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.NpcTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         NpcTable
-      
+      </span>
     </span>
   </a>
   
@@ -2055,9 +2019,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.NpcJobTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         NpcJobTable
-      
+      </span>
     </span>
   </a>
   
@@ -2066,9 +2030,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.NpcRaceTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         NpcRaceTable
-      
+      </span>
     </span>
   </a>
   
@@ -2077,9 +2041,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.NpcBuyingTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         NpcBuyingTable
-      
+      </span>
     </span>
   </a>
   
@@ -2088,9 +2052,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.NpcSellingTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         NpcSellingTable
-      
+      </span>
     </span>
   </a>
   
@@ -2099,9 +2063,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.NpcDestinationTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         NpcDestinationTable
-      
+      </span>
     </span>
   </a>
   
@@ -2110,9 +2074,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.OutfitTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         OutfitTable
-      
+      </span>
     </span>
   </a>
   
@@ -2121,9 +2085,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.OutfitImageTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         OutfitImageTable
-      
+      </span>
     </span>
   </a>
   
@@ -2132,9 +2096,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.QuestTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         QuestTable
-      
+      </span>
     </span>
   </a>
   
@@ -2143,9 +2107,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.OutfitQuestTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         OutfitQuestTable
-      
+      </span>
     </span>
   </a>
   
@@ -2155,9 +2119,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         get_list_by_outfit_id
-      
+      </span>
     </span>
   </a>
   
@@ -2171,9 +2135,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.QuestDangerTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         QuestDangerTable
-      
+      </span>
     </span>
   </a>
   
@@ -2183,9 +2147,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         get_list_by_quest_id
-      
+      </span>
     </span>
   </a>
   
@@ -2199,9 +2163,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.QuestRewardTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         QuestRewardTable
-      
+      </span>
     </span>
   </a>
   
@@ -2211,9 +2175,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         get_list_by_item_id
-      
+      </span>
     </span>
   </a>
   
@@ -2222,9 +2186,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         get_list_by_quest_id
-      
+      </span>
     </span>
   </a>
   
@@ -2238,9 +2202,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.RashidPositionTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         RashidPositionTable
-      
+      </span>
     </span>
   </a>
   
@@ -2249,9 +2213,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.WorldTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         WorldTable
-      
+      </span>
     </span>
   </a>
   
@@ -2260,9 +2224,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.MountTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         MountTable
-      
+      </span>
     </span>
   </a>
   
@@ -2271,9 +2235,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.UpdateTable" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         UpdateTable
-      
+      </span>
     </span>
   </a>
   
@@ -2282,9 +2246,9 @@
           <li class="md-nav__item">
   <a href="#tibiawikisql.schema.create_tables" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         create_tables
-      
+      </span>
     </span>
   </a>
   
@@ -2307,9 +2271,9 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -2350,7 +2314,7 @@
       </thead>
       <tbody>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            AchievementTable (tibiawikisql.schema.AchievementTable)" href="#tibiawikisql.schema.AchievementTable">AchievementTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            AchievementTable (tibiawikisql.schema.AchievementTable)" href="./#tibiawikisql.schema.AchievementTable">AchievementTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains achievements from the game.</p>
@@ -2358,7 +2322,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            CharmTable (tibiawikisql.schema.CharmTable)" href="#tibiawikisql.schema.CharmTable">CharmTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            CharmTable (tibiawikisql.schema.CharmTable)" href="./#tibiawikisql.schema.CharmTable">CharmTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains information about charms.</p>
@@ -2366,7 +2330,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            CreatureTable (tibiawikisql.schema.CreatureTable)" href="#tibiawikisql.schema.CreatureTable">CreatureTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            CreatureTable (tibiawikisql.schema.CreatureTable)" href="./#tibiawikisql.schema.CreatureTable">CreatureTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains information about creatures.</p>
@@ -2374,7 +2338,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            CreatureAbilityTable (tibiawikisql.schema.CreatureAbilityTable)" href="#tibiawikisql.schema.CreatureAbilityTable">CreatureAbilityTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            CreatureAbilityTable (tibiawikisql.schema.CreatureAbilityTable)" href="./#tibiawikisql.schema.CreatureAbilityTable">CreatureAbilityTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains the abilities a creature can do.</p>
@@ -2382,7 +2346,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            CreatureMaxDamageTable (tibiawikisql.schema.CreatureMaxDamageTable)" href="#tibiawikisql.schema.CreatureMaxDamageTable">CreatureMaxDamageTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            CreatureMaxDamageTable (tibiawikisql.schema.CreatureMaxDamageTable)" href="./#tibiawikisql.schema.CreatureMaxDamageTable">CreatureMaxDamageTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains information about the max damage a creature can deal.</p>
@@ -2390,7 +2354,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            CreatureSoundTable (tibiawikisql.schema.CreatureSoundTable)" href="#tibiawikisql.schema.CreatureSoundTable">CreatureSoundTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            CreatureSoundTable (tibiawikisql.schema.CreatureSoundTable)" href="./#tibiawikisql.schema.CreatureSoundTable">CreatureSoundTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains the "sounds" a creature can do.</p>
@@ -2398,7 +2362,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            ItemTable (tibiawikisql.schema.ItemTable)" href="#tibiawikisql.schema.ItemTable">ItemTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            ItemTable (tibiawikisql.schema.ItemTable)" href="./#tibiawikisql.schema.ItemTable">ItemTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains information about items and objects.</p>
@@ -2406,7 +2370,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            ItemSoundTable (tibiawikisql.schema.ItemSoundTable)" href="#tibiawikisql.schema.ItemSoundTable">ItemSoundTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            ItemSoundTable (tibiawikisql.schema.ItemSoundTable)" href="./#tibiawikisql.schema.ItemSoundTable">ItemSoundTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains the "sounds" an item can do when used.</p>
@@ -2414,7 +2378,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            ItemStoreOfferTable (tibiawikisql.schema.ItemStoreOfferTable)" href="#tibiawikisql.schema.ItemStoreOfferTable">ItemStoreOfferTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            ItemStoreOfferTable (tibiawikisql.schema.ItemStoreOfferTable)" href="./#tibiawikisql.schema.ItemStoreOfferTable">ItemStoreOfferTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains the Tibia store offers for an item.</p>
@@ -2422,7 +2386,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            ItemProficiencyPerkTable (tibiawikisql.schema.ItemProficiencyPerkTable)" href="#tibiawikisql.schema.ItemProficiencyPerkTable">ItemProficiencyPerkTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            ItemProficiencyPerkTable (tibiawikisql.schema.ItemProficiencyPerkTable)" href="./#tibiawikisql.schema.ItemProficiencyPerkTable">ItemProficiencyPerkTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains weapon proficiency perks for an item.</p>
@@ -2430,7 +2394,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            CreatureDropTable (tibiawikisql.schema.CreatureDropTable)" href="#tibiawikisql.schema.CreatureDropTable">CreatureDropTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            CreatureDropTable (tibiawikisql.schema.CreatureDropTable)" href="./#tibiawikisql.schema.CreatureDropTable">CreatureDropTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains the items that a creature can drop.</p>
@@ -2438,7 +2402,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            ItemAttributeTable (tibiawikisql.schema.ItemAttributeTable)" href="#tibiawikisql.schema.ItemAttributeTable">ItemAttributeTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            ItemAttributeTable (tibiawikisql.schema.ItemAttributeTable)" href="./#tibiawikisql.schema.ItemAttributeTable">ItemAttributeTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains additional attributes for an item.</p>
@@ -2446,7 +2410,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            BookTable (tibiawikisql.schema.BookTable)" href="#tibiawikisql.schema.BookTable">BookTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            BookTable (tibiawikisql.schema.BookTable)" href="./#tibiawikisql.schema.BookTable">BookTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Table to store information about books.</p>
@@ -2454,7 +2418,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            DatabaseInfoTable (tibiawikisql.schema.DatabaseInfoTable)" href="#tibiawikisql.schema.DatabaseInfoTable">DatabaseInfoTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            DatabaseInfoTable (tibiawikisql.schema.DatabaseInfoTable)" href="./#tibiawikisql.schema.DatabaseInfoTable">DatabaseInfoTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains information about the database.</p>
@@ -2462,7 +2426,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            HouseTable (tibiawikisql.schema.HouseTable)" href="#tibiawikisql.schema.HouseTable">HouseTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            HouseTable (tibiawikisql.schema.HouseTable)" href="./#tibiawikisql.schema.HouseTable">HouseTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains information about houses and guildhalls.</p>
@@ -2470,7 +2434,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            ImbuementTable (tibiawikisql.schema.ImbuementTable)" href="#tibiawikisql.schema.ImbuementTable">ImbuementTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            ImbuementTable (tibiawikisql.schema.ImbuementTable)" href="./#tibiawikisql.schema.ImbuementTable">ImbuementTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains information about imbuements.</p>
@@ -2478,7 +2442,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            ImbuementMaterialTable (tibiawikisql.schema.ImbuementMaterialTable)" href="#tibiawikisql.schema.ImbuementMaterialTable">ImbuementMaterialTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            ImbuementMaterialTable (tibiawikisql.schema.ImbuementMaterialTable)" href="./#tibiawikisql.schema.ImbuementMaterialTable">ImbuementMaterialTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains the materials needed for imbuements.</p>
@@ -2486,7 +2450,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            ItemKeyTable (tibiawikisql.schema.ItemKeyTable)" href="#tibiawikisql.schema.ItemKeyTable">ItemKeyTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            ItemKeyTable (tibiawikisql.schema.ItemKeyTable)" href="./#tibiawikisql.schema.ItemKeyTable">ItemKeyTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains information about keys.</p>
@@ -2494,7 +2458,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            MapTable (tibiawikisql.schema.MapTable)" href="#tibiawikisql.schema.MapTable">MapTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            MapTable (tibiawikisql.schema.MapTable)" href="./#tibiawikisql.schema.MapTable">MapTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains map images.</p>
@@ -2502,7 +2466,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            SpellTable (tibiawikisql.schema.SpellTable)" href="#tibiawikisql.schema.SpellTable">SpellTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            SpellTable (tibiawikisql.schema.SpellTable)" href="./#tibiawikisql.schema.SpellTable">SpellTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains information about spells.</p>
@@ -2510,7 +2474,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            NpcTable (tibiawikisql.schema.NpcTable)" href="#tibiawikisql.schema.NpcTable">NpcTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            NpcTable (tibiawikisql.schema.NpcTable)" href="./#tibiawikisql.schema.NpcTable">NpcTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains information about NPCs.</p>
@@ -2518,7 +2482,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            NpcJobTable (tibiawikisql.schema.NpcJobTable)" href="#tibiawikisql.schema.NpcJobTable">NpcJobTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            NpcJobTable (tibiawikisql.schema.NpcJobTable)" href="./#tibiawikisql.schema.NpcJobTable">NpcJobTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains NPC jobs.</p>
@@ -2526,7 +2490,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            NpcRaceTable (tibiawikisql.schema.NpcRaceTable)" href="#tibiawikisql.schema.NpcRaceTable">NpcRaceTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            NpcRaceTable (tibiawikisql.schema.NpcRaceTable)" href="./#tibiawikisql.schema.NpcRaceTable">NpcRaceTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Contains NPC races.</p>
@@ -2534,7 +2498,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            NpcBuyingTable (tibiawikisql.schema.NpcBuyingTable)" href="#tibiawikisql.schema.NpcBuyingTable">NpcBuyingTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            NpcBuyingTable (tibiawikisql.schema.NpcBuyingTable)" href="./#tibiawikisql.schema.NpcBuyingTable">NpcBuyingTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Table storing the sitems an NPC buys.</p>
@@ -2542,7 +2506,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            NpcSellingTable (tibiawikisql.schema.NpcSellingTable)" href="#tibiawikisql.schema.NpcSellingTable">NpcSellingTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            NpcSellingTable (tibiawikisql.schema.NpcSellingTable)" href="./#tibiawikisql.schema.NpcSellingTable">NpcSellingTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Table storing the sitems an NPC sells.</p>
@@ -2550,7 +2514,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            NpcDestinationTable (tibiawikisql.schema.NpcDestinationTable)" href="#tibiawikisql.schema.NpcDestinationTable">NpcDestinationTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            NpcDestinationTable (tibiawikisql.schema.NpcDestinationTable)" href="./#tibiawikisql.schema.NpcDestinationTable">NpcDestinationTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Table containing the destinations an NPC can take the player to.</p>
@@ -2558,7 +2522,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            OutfitTable (tibiawikisql.schema.OutfitTable)" href="#tibiawikisql.schema.OutfitTable">OutfitTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            OutfitTable (tibiawikisql.schema.OutfitTable)" href="./#tibiawikisql.schema.OutfitTable">OutfitTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Table containing information about outfits.</p>
@@ -2566,7 +2530,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            OutfitImageTable (tibiawikisql.schema.OutfitImageTable)" href="#tibiawikisql.schema.OutfitImageTable">OutfitImageTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            OutfitImageTable (tibiawikisql.schema.OutfitImageTable)" href="./#tibiawikisql.schema.OutfitImageTable">OutfitImageTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Table containing the different images to represent an outfit and its addon.</p>
@@ -2574,7 +2538,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            QuestTable (tibiawikisql.schema.QuestTable)" href="#tibiawikisql.schema.QuestTable">QuestTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            QuestTable (tibiawikisql.schema.QuestTable)" href="./#tibiawikisql.schema.QuestTable">QuestTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Table to store information about quests.</p>
@@ -2582,7 +2546,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            OutfitQuestTable (tibiawikisql.schema.OutfitQuestTable)" href="#tibiawikisql.schema.OutfitQuestTable">OutfitQuestTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            OutfitQuestTable (tibiawikisql.schema.OutfitQuestTable)" href="./#tibiawikisql.schema.OutfitQuestTable">OutfitQuestTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Table that stores the outfits unlocked by a quest.</p>
@@ -2590,7 +2554,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            QuestDangerTable (tibiawikisql.schema.QuestDangerTable)" href="#tibiawikisql.schema.QuestDangerTable">QuestDangerTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            QuestDangerTable (tibiawikisql.schema.QuestDangerTable)" href="./#tibiawikisql.schema.QuestDangerTable">QuestDangerTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Table that stores the creatures faced in a quest.</p>
@@ -2598,7 +2562,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            QuestRewardTable (tibiawikisql.schema.QuestRewardTable)" href="#tibiawikisql.schema.QuestRewardTable">QuestRewardTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            QuestRewardTable (tibiawikisql.schema.QuestRewardTable)" href="./#tibiawikisql.schema.QuestRewardTable">QuestRewardTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Table containing the item rewards for a quest.</p>
@@ -2606,7 +2570,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            RashidPositionTable (tibiawikisql.schema.RashidPositionTable)" href="#tibiawikisql.schema.RashidPositionTable">RashidPositionTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            RashidPositionTable (tibiawikisql.schema.RashidPositionTable)" href="./#tibiawikisql.schema.RashidPositionTable">RashidPositionTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Stores information about the location of the NPC rashid on each day.</p>
@@ -2614,7 +2578,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            WorldTable (tibiawikisql.schema.WorldTable)" href="#tibiawikisql.schema.WorldTable">WorldTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            WorldTable (tibiawikisql.schema.WorldTable)" href="./#tibiawikisql.schema.WorldTable">WorldTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Stores information about game worlds.</p>
@@ -2622,7 +2586,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            MountTable (tibiawikisql.schema.MountTable)" href="#tibiawikisql.schema.MountTable">MountTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            MountTable (tibiawikisql.schema.MountTable)" href="./#tibiawikisql.schema.MountTable">MountTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Stores information about mounts.</p>
@@ -2630,7 +2594,7 @@
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><a class="autorefs autorefs-internal" title="            UpdateTable (tibiawikisql.schema.UpdateTable)" href="#tibiawikisql.schema.UpdateTable">UpdateTable</a></code></td>
+            <td><code><a class="autorefs autorefs-internal" title="            UpdateTable (tibiawikisql.schema.UpdateTable)" href="./#tibiawikisql.schema.UpdateTable">UpdateTable</a></code></td>
             <td>
               <div class="doc-md-description">
                 <p>Stores information about game updates.</p>
@@ -2653,7 +2617,7 @@
       </thead>
       <tbody>
             <tr class="doc-section-item">
-              <td><code><a class="autorefs autorefs-internal" title="            create_tables (tibiawikisql.schema.create_tables)" href="#tibiawikisql.schema.create_tables">create_tables</a></code></td>
+              <td><code><a class="autorefs autorefs-internal" title="            create_tables (tibiawikisql.schema.create_tables)" href="./#tibiawikisql.schema.create_tables">create_tables</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Create all the tables in the database.</p>
@@ -4259,7 +4223,7 @@
 
   
       classmethod
-   (tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id)" href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id">get_list_by_outfit_id</a></code></td>
+   (tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id)" href="./#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id">get_list_by_outfit_id</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Get all entries related to a specific outfit, joining quest titles.</p>
@@ -4297,9 +4261,7 @@
   </span>
 
 <a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id" class="headerlink" title="Permanent link">&para;</a></h5>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_list_by_outfit_id</span><span class="p">(</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">conn</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Connection" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection">Connection</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Cursor" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Cursor">Cursor</a></span><span class="p">,</span> <span class="n">outfit_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]]</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_list_by_outfit_id</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Connection" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection">Connection</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Cursor" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Cursor">Cursor</a></span><span class="p">,</span> <span class="n">outfit_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -4339,7 +4301,7 @@
                 <code>outfit_id</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></code>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4365,7 +4327,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a>] | <a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#dict">dict</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#str">str</a>, <a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a>]]</code>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a>] | <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a>, <a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a>]]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4379,49 +4341,49 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tibiawikisql/schema.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-547">547</a></span>
-<span class="normal"><a href="#__codelineno-0-548">548</a></span>
-<span class="normal"><a href="#__codelineno-0-549">549</a></span>
-<span class="normal"><a href="#__codelineno-0-550">550</a></span>
-<span class="normal"><a href="#__codelineno-0-551">551</a></span>
-<span class="normal"><a href="#__codelineno-0-552">552</a></span>
-<span class="normal"><a href="#__codelineno-0-553">553</a></span>
-<span class="normal"><a href="#__codelineno-0-554">554</a></span>
-<span class="normal"><a href="#__codelineno-0-555">555</a></span>
-<span class="normal"><a href="#__codelineno-0-556">556</a></span>
-<span class="normal"><a href="#__codelineno-0-557">557</a></span>
-<span class="normal"><a href="#__codelineno-0-558">558</a></span>
-<span class="normal"><a href="#__codelineno-0-559">559</a></span>
-<span class="normal"><a href="#__codelineno-0-560">560</a></span>
-<span class="normal"><a href="#__codelineno-0-561">561</a></span>
-<span class="normal"><a href="#__codelineno-0-562">562</a></span>
-<span class="normal"><a href="#__codelineno-0-563">563</a></span>
-<span class="normal"><a href="#__codelineno-0-564">564</a></span>
-<span class="normal"><a href="#__codelineno-0-565">565</a></span>
-<span class="normal"><a href="#__codelineno-0-566">566</a></span>
-<span class="normal"><a href="#__codelineno-0-567">567</a></span>
-<span class="normal"><a href="#__codelineno-0-568">568</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-547" name="__codelineno-0-547"></a><span class="nd">@classmethod</span>
-<a id="__codelineno-0-548" name="__codelineno-0-548"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_list_by_outfit_id</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conn</span><span class="p">:</span> <span class="n">Connection</span> <span class="o">|</span> <span class="n">Cursor</span><span class="p">,</span> <span class="n">outfit_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Row</span><span class="p">]</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
-<a id="__codelineno-0-549" name="__codelineno-0-549"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Get all entries related to a specific outfit, joining quest titles.</span>
-<a id="__codelineno-0-550" name="__codelineno-0-550"></a>
-<a id="__codelineno-0-551" name="__codelineno-0-551"></a><span class="sd">    Args:</span>
-<a id="__codelineno-0-552" name="__codelineno-0-552"></a><span class="sd">        conn: A connection to the database.</span>
-<a id="__codelineno-0-553" name="__codelineno-0-553"></a><span class="sd">        outfit_id: The article ID of the outfit.</span>
-<a id="__codelineno-0-554" name="__codelineno-0-554"></a>
-<a id="__codelineno-0-555" name="__codelineno-0-555"></a><span class="sd">    Returns:</span>
-<a id="__codelineno-0-556" name="__codelineno-0-556"></a><span class="sd">        The rows matching the criteria.</span>
-<a id="__codelineno-0-557" name="__codelineno-0-557"></a><span class="sd">    &quot;&quot;&quot;</span>
-<a id="__codelineno-0-558" name="__codelineno-0-558"></a>    <span class="n">quest</span> <span class="o">=</span> <span class="n">QuestTable</span><span class="o">.</span><span class="n">__table__</span>
-<a id="__codelineno-0-559" name="__codelineno-0-559"></a>    <span class="n">query</span> <span class="o">=</span> <span class="p">(</span>
-<a id="__codelineno-0-560" name="__codelineno-0-560"></a>        <span class="n">Query</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="p">)</span>
-<a id="__codelineno-0-561" name="__codelineno-0-561"></a>        <span class="o">.</span><span class="n">select</span><span class="p">(</span>
-<a id="__codelineno-0-562" name="__codelineno-0-562"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">quest_id</span><span class="p">,</span>
-<a id="__codelineno-0-563" name="__codelineno-0-563"></a>            <span class="n">quest</span><span class="o">.</span><span class="n">title</span><span class="o">.</span><span class="n">as_</span><span class="p">(</span><span class="s2">&quot;quest_title&quot;</span><span class="p">),</span>
-<a id="__codelineno-0-564" name="__codelineno-0-564"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">unlock_type</span><span class="p">,</span>
-<a id="__codelineno-0-565" name="__codelineno-0-565"></a>        <span class="p">)</span>
-<a id="__codelineno-0-566" name="__codelineno-0-566"></a>        <span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">quest</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">quest</span><span class="o">.</span><span class="n">article_id</span> <span class="o">==</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">quest_id</span><span class="p">)</span>
-<a id="__codelineno-0-567" name="__codelineno-0-567"></a>    <span class="p">)</span>
-<a id="__codelineno-0-568" name="__codelineno-0-568"></a>    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_list_by_field</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="s2">&quot;outfit_id&quot;</span><span class="p">,</span> <span class="n">outfit_id</span><span class="p">,</span> <span class="n">base_query</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-549">549</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-550">550</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-551">551</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-552">552</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-553">553</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-554">554</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-555">555</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-556">556</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-557">557</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-558">558</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-559">559</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-560">560</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-561">561</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-562">562</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-563">563</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-564">564</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-565">565</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-566">566</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-567">567</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-568">568</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-569">569</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-570">570</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-549" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-549"></a><span class="nd">@classmethod</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-550" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-550"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_list_by_outfit_id</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conn</span><span class="p">:</span> <span class="n">Connection</span> <span class="o">|</span> <span class="n">Cursor</span><span class="p">,</span> <span class="n">outfit_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Row</span><span class="p">]</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-551" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-551"></a><span class="w">    </span><span class="sd">"""Get all entries related to a specific outfit, joining quest titles.</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-552" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-552"></a>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-553" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-553"></a><span class="sd">    Args:</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-554" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-554"></a><span class="sd">        conn: A connection to the database.</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-555" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-555"></a><span class="sd">        outfit_id: The article ID of the outfit.</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-556" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-556"></a>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-557" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-557"></a><span class="sd">    Returns:</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-558" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-558"></a><span class="sd">        The rows matching the criteria.</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-559" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-559"></a><span class="sd">    """</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-560" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-560"></a>    <span class="n">quest</span> <span class="o">=</span> <span class="n">QuestTable</span><span class="o">.</span><span class="n">__table__</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-561" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-561"></a>    <span class="n">query</span> <span class="o">=</span> <span class="p">(</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-562" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-562"></a>        <span class="n">Query</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="p">)</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-563" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-563"></a>        <span class="o">.</span><span class="n">select</span><span class="p">(</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-564" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-564"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">quest_id</span><span class="p">,</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-565" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-565"></a>            <span class="n">quest</span><span class="o">.</span><span class="n">title</span><span class="o">.</span><span class="n">as_</span><span class="p">(</span><span class="s2">"quest_title"</span><span class="p">),</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-566" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-566"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">unlock_type</span><span class="p">,</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-567" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-567"></a>        <span class="p">)</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-568" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-568"></a>        <span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">quest</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">quest</span><span class="o">.</span><span class="n">article_id</span> <span class="o">==</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">quest_id</span><span class="p">)</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-569" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-569"></a>    <span class="p">)</span>
+<a id="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-570" name="tibiawikisql.schema.OutfitQuestTable.get_list_by_outfit_id--source--__codelineno-0-570"></a>    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_list_by_field</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="s2">"outfit_id"</span><span class="p">,</span> <span class="n">outfit_id</span><span class="p">,</span> <span class="n">base_query</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4481,7 +4443,7 @@
 
   
       classmethod
-   (tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id)" href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id">get_list_by_quest_id</a></code></td>
+   (tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id)" href="./#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id">get_list_by_quest_id</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Get all entries related to a specific quest, joining creature titles.</p>
@@ -4519,9 +4481,7 @@
   </span>
 
 <a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id" class="headerlink" title="Permanent link">&para;</a></h5>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_list_by_quest_id</span><span class="p">(</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">conn</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Connection" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection">Connection</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Cursor" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Cursor">Cursor</a></span><span class="p">,</span> <span class="n">quest_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]]</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_list_by_quest_id</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Connection" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection">Connection</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Cursor" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Cursor">Cursor</a></span><span class="p">,</span> <span class="n">quest_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -4561,7 +4521,7 @@
                 <code>quest_id</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></code>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4587,7 +4547,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a>] | <a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#dict">dict</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#str">str</a>, <a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a>]]</code>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a>] | <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a>, <a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a>]]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4601,47 +4561,47 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tibiawikisql/schema.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-576">576</a></span>
-<span class="normal"><a href="#__codelineno-0-577">577</a></span>
-<span class="normal"><a href="#__codelineno-0-578">578</a></span>
-<span class="normal"><a href="#__codelineno-0-579">579</a></span>
-<span class="normal"><a href="#__codelineno-0-580">580</a></span>
-<span class="normal"><a href="#__codelineno-0-581">581</a></span>
-<span class="normal"><a href="#__codelineno-0-582">582</a></span>
-<span class="normal"><a href="#__codelineno-0-583">583</a></span>
-<span class="normal"><a href="#__codelineno-0-584">584</a></span>
-<span class="normal"><a href="#__codelineno-0-585">585</a></span>
-<span class="normal"><a href="#__codelineno-0-586">586</a></span>
-<span class="normal"><a href="#__codelineno-0-587">587</a></span>
-<span class="normal"><a href="#__codelineno-0-588">588</a></span>
-<span class="normal"><a href="#__codelineno-0-589">589</a></span>
-<span class="normal"><a href="#__codelineno-0-590">590</a></span>
-<span class="normal"><a href="#__codelineno-0-591">591</a></span>
-<span class="normal"><a href="#__codelineno-0-592">592</a></span>
-<span class="normal"><a href="#__codelineno-0-593">593</a></span>
-<span class="normal"><a href="#__codelineno-0-594">594</a></span>
-<span class="normal"><a href="#__codelineno-0-595">595</a></span>
-<span class="normal"><a href="#__codelineno-0-596">596</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-576" name="__codelineno-0-576"></a><span class="nd">@classmethod</span>
-<a id="__codelineno-0-577" name="__codelineno-0-577"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_list_by_quest_id</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conn</span><span class="p">:</span> <span class="n">Connection</span> <span class="o">|</span> <span class="n">Cursor</span><span class="p">,</span> <span class="n">quest_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Row</span><span class="p">]</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
-<a id="__codelineno-0-578" name="__codelineno-0-578"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Get all entries related to a specific quest, joining creature titles.</span>
-<a id="__codelineno-0-579" name="__codelineno-0-579"></a>
-<a id="__codelineno-0-580" name="__codelineno-0-580"></a><span class="sd">    Args:</span>
-<a id="__codelineno-0-581" name="__codelineno-0-581"></a><span class="sd">        conn: A connection to the database.</span>
-<a id="__codelineno-0-582" name="__codelineno-0-582"></a><span class="sd">        quest_id: The article ID of the quest.</span>
-<a id="__codelineno-0-583" name="__codelineno-0-583"></a>
-<a id="__codelineno-0-584" name="__codelineno-0-584"></a><span class="sd">    Returns:</span>
-<a id="__codelineno-0-585" name="__codelineno-0-585"></a><span class="sd">        The rows matching the criteria.</span>
-<a id="__codelineno-0-586" name="__codelineno-0-586"></a><span class="sd">    &quot;&quot;&quot;</span>
-<a id="__codelineno-0-587" name="__codelineno-0-587"></a>    <span class="n">creature</span> <span class="o">=</span> <span class="n">PTable</span><span class="p">(</span><span class="n">CreatureTable</span><span class="o">.</span><span class="n">__tablename__</span><span class="p">)</span>
-<a id="__codelineno-0-588" name="__codelineno-0-588"></a>    <span class="n">query</span> <span class="o">=</span> <span class="p">(</span>
-<a id="__codelineno-0-589" name="__codelineno-0-589"></a>        <span class="n">Query</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="p">)</span>
-<a id="__codelineno-0-590" name="__codelineno-0-590"></a>        <span class="o">.</span><span class="n">select</span><span class="p">(</span>
-<a id="__codelineno-0-591" name="__codelineno-0-591"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">creature_id</span><span class="p">,</span>
-<a id="__codelineno-0-592" name="__codelineno-0-592"></a>            <span class="n">creature</span><span class="o">.</span><span class="n">title</span><span class="o">.</span><span class="n">as_</span><span class="p">(</span><span class="s2">&quot;creature_title&quot;</span><span class="p">),</span>
-<a id="__codelineno-0-593" name="__codelineno-0-593"></a>        <span class="p">)</span>
-<a id="__codelineno-0-594" name="__codelineno-0-594"></a>        <span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">creature</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">creature</span><span class="o">.</span><span class="n">article_id</span> <span class="o">==</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">creature_id</span><span class="p">)</span>
-<a id="__codelineno-0-595" name="__codelineno-0-595"></a>    <span class="p">)</span>
-<a id="__codelineno-0-596" name="__codelineno-0-596"></a>    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_list_by_field</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="s2">&quot;quest_id&quot;</span><span class="p">,</span> <span class="n">quest_id</span><span class="p">,</span> <span class="n">base_query</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-578">578</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-579">579</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-580">580</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-581">581</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-582">582</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-583">583</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-584">584</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-585">585</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-586">586</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-587">587</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-588">588</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-589">589</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-590">590</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-591">591</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-592">592</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-593">593</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-594">594</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-595">595</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-596">596</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-597">597</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-598">598</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-578" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-578"></a><span class="nd">@classmethod</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-579" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-579"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_list_by_quest_id</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conn</span><span class="p">:</span> <span class="n">Connection</span> <span class="o">|</span> <span class="n">Cursor</span><span class="p">,</span> <span class="n">quest_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Row</span><span class="p">]</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-580" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-580"></a><span class="w">    </span><span class="sd">"""Get all entries related to a specific quest, joining creature titles.</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-581" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-581"></a>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-582" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-582"></a><span class="sd">    Args:</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-583" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-583"></a><span class="sd">        conn: A connection to the database.</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-584" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-584"></a><span class="sd">        quest_id: The article ID of the quest.</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-585" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-585"></a>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-586" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-586"></a><span class="sd">    Returns:</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-587" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-587"></a><span class="sd">        The rows matching the criteria.</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-588" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-588"></a><span class="sd">    """</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-589" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-589"></a>    <span class="n">creature</span> <span class="o">=</span> <span class="n">PTable</span><span class="p">(</span><span class="n">CreatureTable</span><span class="o">.</span><span class="n">__tablename__</span><span class="p">)</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-590" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-590"></a>    <span class="n">query</span> <span class="o">=</span> <span class="p">(</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-591" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-591"></a>        <span class="n">Query</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="p">)</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-592" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-592"></a>        <span class="o">.</span><span class="n">select</span><span class="p">(</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-593" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-593"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">creature_id</span><span class="p">,</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-594" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-594"></a>            <span class="n">creature</span><span class="o">.</span><span class="n">title</span><span class="o">.</span><span class="n">as_</span><span class="p">(</span><span class="s2">"creature_title"</span><span class="p">),</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-595" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-595"></a>        <span class="p">)</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-596" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-596"></a>        <span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">creature</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">creature</span><span class="o">.</span><span class="n">article_id</span> <span class="o">==</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">creature_id</span><span class="p">)</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-597" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-597"></a>    <span class="p">)</span>
+<a id="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-598" name="tibiawikisql.schema.QuestDangerTable.get_list_by_quest_id--source--__codelineno-0-598"></a>    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_list_by_field</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="s2">"quest_id"</span><span class="p">,</span> <span class="n">quest_id</span><span class="p">,</span> <span class="n">base_query</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4701,7 +4661,7 @@
 
   
       classmethod
-   (tibiawikisql.schema.QuestRewardTable.get_list_by_item_id)" href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id">get_list_by_item_id</a></code></td>
+   (tibiawikisql.schema.QuestRewardTable.get_list_by_item_id)" href="./#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id">get_list_by_item_id</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Get all entries related to a specific item, joining quest titles.</p>
@@ -4714,7 +4674,7 @@
 
   
       classmethod
-   (tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id)" href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id">get_list_by_quest_id</a></code></td>
+   (tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id)" href="./#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id">get_list_by_quest_id</a></code></td>
               <td>
                 <div class="doc-md-description">
                   <p>Get all entries related to a specific quest, joining item titles.</p>
@@ -4752,9 +4712,7 @@
   </span>
 
 <a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id" class="headerlink" title="Permanent link">&para;</a></h5>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_list_by_item_id</span><span class="p">(</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">conn</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Connection" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection">Connection</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Cursor" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Cursor">Cursor</a></span><span class="p">,</span> <span class="n">item_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]]</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_list_by_item_id</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Connection" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection">Connection</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Cursor" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Cursor">Cursor</a></span><span class="p">,</span> <span class="n">item_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -4794,7 +4752,7 @@
                 <code>item_id</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></code>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4820,7 +4778,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a>] | <a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#dict">dict</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#str">str</a>, <a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a>]]</code>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a>] | <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a>, <a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a>]]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4834,47 +4792,47 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tibiawikisql/schema.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-604">604</a></span>
-<span class="normal"><a href="#__codelineno-0-605">605</a></span>
-<span class="normal"><a href="#__codelineno-0-606">606</a></span>
-<span class="normal"><a href="#__codelineno-0-607">607</a></span>
-<span class="normal"><a href="#__codelineno-0-608">608</a></span>
-<span class="normal"><a href="#__codelineno-0-609">609</a></span>
-<span class="normal"><a href="#__codelineno-0-610">610</a></span>
-<span class="normal"><a href="#__codelineno-0-611">611</a></span>
-<span class="normal"><a href="#__codelineno-0-612">612</a></span>
-<span class="normal"><a href="#__codelineno-0-613">613</a></span>
-<span class="normal"><a href="#__codelineno-0-614">614</a></span>
-<span class="normal"><a href="#__codelineno-0-615">615</a></span>
-<span class="normal"><a href="#__codelineno-0-616">616</a></span>
-<span class="normal"><a href="#__codelineno-0-617">617</a></span>
-<span class="normal"><a href="#__codelineno-0-618">618</a></span>
-<span class="normal"><a href="#__codelineno-0-619">619</a></span>
-<span class="normal"><a href="#__codelineno-0-620">620</a></span>
-<span class="normal"><a href="#__codelineno-0-621">621</a></span>
-<span class="normal"><a href="#__codelineno-0-622">622</a></span>
-<span class="normal"><a href="#__codelineno-0-623">623</a></span>
-<span class="normal"><a href="#__codelineno-0-624">624</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-604" name="__codelineno-0-604"></a><span class="nd">@classmethod</span>
-<a id="__codelineno-0-605" name="__codelineno-0-605"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_list_by_item_id</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conn</span><span class="p">:</span> <span class="n">Connection</span> <span class="o">|</span> <span class="n">Cursor</span><span class="p">,</span> <span class="n">item_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Row</span><span class="p">]</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
-<a id="__codelineno-0-606" name="__codelineno-0-606"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Get all entries related to a specific item, joining quest titles.</span>
-<a id="__codelineno-0-607" name="__codelineno-0-607"></a>
-<a id="__codelineno-0-608" name="__codelineno-0-608"></a><span class="sd">    Args:</span>
-<a id="__codelineno-0-609" name="__codelineno-0-609"></a><span class="sd">        conn: A connection to the database.</span>
-<a id="__codelineno-0-610" name="__codelineno-0-610"></a><span class="sd">        item_id: The article ID of the item.</span>
-<a id="__codelineno-0-611" name="__codelineno-0-611"></a>
-<a id="__codelineno-0-612" name="__codelineno-0-612"></a><span class="sd">    Returns:</span>
-<a id="__codelineno-0-613" name="__codelineno-0-613"></a><span class="sd">        The rows matching the criteria.</span>
-<a id="__codelineno-0-614" name="__codelineno-0-614"></a><span class="sd">    &quot;&quot;&quot;</span>
-<a id="__codelineno-0-615" name="__codelineno-0-615"></a>    <span class="n">quest</span> <span class="o">=</span> <span class="n">PTable</span><span class="p">(</span><span class="n">QuestTable</span><span class="o">.</span><span class="n">__tablename__</span><span class="p">)</span>
-<a id="__codelineno-0-616" name="__codelineno-0-616"></a>    <span class="n">query</span> <span class="o">=</span> <span class="p">(</span>
-<a id="__codelineno-0-617" name="__codelineno-0-617"></a>        <span class="n">Query</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="p">)</span>
-<a id="__codelineno-0-618" name="__codelineno-0-618"></a>        <span class="o">.</span><span class="n">select</span><span class="p">(</span>
-<a id="__codelineno-0-619" name="__codelineno-0-619"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">quest_id</span><span class="p">,</span>
-<a id="__codelineno-0-620" name="__codelineno-0-620"></a>            <span class="n">quest</span><span class="o">.</span><span class="n">title</span><span class="o">.</span><span class="n">as_</span><span class="p">(</span><span class="s2">&quot;quest_title&quot;</span><span class="p">),</span>
-<a id="__codelineno-0-621" name="__codelineno-0-621"></a>        <span class="p">)</span>
-<a id="__codelineno-0-622" name="__codelineno-0-622"></a>        <span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">quest</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">quest</span><span class="o">.</span><span class="n">article_id</span> <span class="o">==</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">quest_id</span><span class="p">)</span>
-<a id="__codelineno-0-623" name="__codelineno-0-623"></a>    <span class="p">)</span>
-<a id="__codelineno-0-624" name="__codelineno-0-624"></a>    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_list_by_field</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="s2">&quot;item_id&quot;</span><span class="p">,</span> <span class="n">item_id</span><span class="p">,</span> <span class="n">base_query</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-606">606</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-607">607</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-608">608</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-609">609</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-610">610</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-611">611</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-612">612</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-613">613</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-614">614</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-615">615</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-616">616</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-617">617</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-618">618</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-619">619</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-620">620</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-621">621</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-622">622</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-623">623</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-624">624</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-625">625</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-626">626</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-606" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-606"></a><span class="nd">@classmethod</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-607" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-607"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_list_by_item_id</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conn</span><span class="p">:</span> <span class="n">Connection</span> <span class="o">|</span> <span class="n">Cursor</span><span class="p">,</span> <span class="n">item_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Row</span><span class="p">]</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-608" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-608"></a><span class="w">    </span><span class="sd">"""Get all entries related to a specific item, joining quest titles.</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-609" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-609"></a>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-610" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-610"></a><span class="sd">    Args:</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-611" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-611"></a><span class="sd">        conn: A connection to the database.</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-612" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-612"></a><span class="sd">        item_id: The article ID of the item.</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-613" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-613"></a>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-614" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-614"></a><span class="sd">    Returns:</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-615" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-615"></a><span class="sd">        The rows matching the criteria.</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-616" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-616"></a><span class="sd">    """</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-617" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-617"></a>    <span class="n">quest</span> <span class="o">=</span> <span class="n">PTable</span><span class="p">(</span><span class="n">QuestTable</span><span class="o">.</span><span class="n">__tablename__</span><span class="p">)</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-618" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-618"></a>    <span class="n">query</span> <span class="o">=</span> <span class="p">(</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-619" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-619"></a>        <span class="n">Query</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="p">)</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-620" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-620"></a>        <span class="o">.</span><span class="n">select</span><span class="p">(</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-621" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-621"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">quest_id</span><span class="p">,</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-622" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-622"></a>            <span class="n">quest</span><span class="o">.</span><span class="n">title</span><span class="o">.</span><span class="n">as_</span><span class="p">(</span><span class="s2">"quest_title"</span><span class="p">),</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-623" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-623"></a>        <span class="p">)</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-624" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-624"></a>        <span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">quest</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">quest</span><span class="o">.</span><span class="n">article_id</span> <span class="o">==</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">quest_id</span><span class="p">)</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-625" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-625"></a>    <span class="p">)</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-626" name="tibiawikisql.schema.QuestRewardTable.get_list_by_item_id--source--__codelineno-0-626"></a>    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_list_by_field</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="s2">"item_id"</span><span class="p">,</span> <span class="n">item_id</span><span class="p">,</span> <span class="n">base_query</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -4893,9 +4851,7 @@
   </span>
 
 <a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id" class="headerlink" title="Permanent link">&para;</a></h5>
-<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_list_by_quest_id</span><span class="p">(</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">conn</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Connection" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection">Connection</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Cursor" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Cursor">Cursor</a></span><span class="p">,</span> <span class="n">quest_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]]</span>
+<div class="doc-signature highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_list_by_quest_id</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Connection" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection">Connection</a></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" title="sqlite3.Cursor" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Cursor">Cursor</a></span><span class="p">,</span> <span class="n">quest_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a></span><span class="p">]</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></span><span class="p">,</span> <span class="n"><a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a></span><span class="p">]]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -4935,7 +4891,7 @@
                 <code>quest_id</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/functions.html#int">int</a></code>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4961,7 +4917,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a>] | <a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#dict">dict</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/library/stdtypes.html#str">str</a>, <a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a>]]</code>
+                  <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" title="sqlite3.Row" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Row">Row</a>] | <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a>, <a class="autorefs autorefs-external" title="typing.Any" href="https://docs.python.org/3/library/typing.html#typing.Any">Any</a>]]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4975,47 +4931,47 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tibiawikisql/schema.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-626">626</a></span>
-<span class="normal"><a href="#__codelineno-0-627">627</a></span>
-<span class="normal"><a href="#__codelineno-0-628">628</a></span>
-<span class="normal"><a href="#__codelineno-0-629">629</a></span>
-<span class="normal"><a href="#__codelineno-0-630">630</a></span>
-<span class="normal"><a href="#__codelineno-0-631">631</a></span>
-<span class="normal"><a href="#__codelineno-0-632">632</a></span>
-<span class="normal"><a href="#__codelineno-0-633">633</a></span>
-<span class="normal"><a href="#__codelineno-0-634">634</a></span>
-<span class="normal"><a href="#__codelineno-0-635">635</a></span>
-<span class="normal"><a href="#__codelineno-0-636">636</a></span>
-<span class="normal"><a href="#__codelineno-0-637">637</a></span>
-<span class="normal"><a href="#__codelineno-0-638">638</a></span>
-<span class="normal"><a href="#__codelineno-0-639">639</a></span>
-<span class="normal"><a href="#__codelineno-0-640">640</a></span>
-<span class="normal"><a href="#__codelineno-0-641">641</a></span>
-<span class="normal"><a href="#__codelineno-0-642">642</a></span>
-<span class="normal"><a href="#__codelineno-0-643">643</a></span>
-<span class="normal"><a href="#__codelineno-0-644">644</a></span>
-<span class="normal"><a href="#__codelineno-0-645">645</a></span>
-<span class="normal"><a href="#__codelineno-0-646">646</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-626" name="__codelineno-0-626"></a><span class="nd">@classmethod</span>
-<a id="__codelineno-0-627" name="__codelineno-0-627"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_list_by_quest_id</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conn</span><span class="p">:</span> <span class="n">Connection</span> <span class="o">|</span> <span class="n">Cursor</span><span class="p">,</span> <span class="n">quest_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Row</span><span class="p">]</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
-<a id="__codelineno-0-628" name="__codelineno-0-628"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Get all entries related to a specific quest, joining item titles.</span>
-<a id="__codelineno-0-629" name="__codelineno-0-629"></a>
-<a id="__codelineno-0-630" name="__codelineno-0-630"></a><span class="sd">    Args:</span>
-<a id="__codelineno-0-631" name="__codelineno-0-631"></a><span class="sd">        conn: A connection to the database.</span>
-<a id="__codelineno-0-632" name="__codelineno-0-632"></a><span class="sd">        quest_id: The article ID of the quest.</span>
-<a id="__codelineno-0-633" name="__codelineno-0-633"></a>
-<a id="__codelineno-0-634" name="__codelineno-0-634"></a><span class="sd">    Returns:</span>
-<a id="__codelineno-0-635" name="__codelineno-0-635"></a><span class="sd">        The rows matching the criteria.</span>
-<a id="__codelineno-0-636" name="__codelineno-0-636"></a><span class="sd">    &quot;&quot;&quot;</span>
-<a id="__codelineno-0-637" name="__codelineno-0-637"></a>    <span class="n">item</span> <span class="o">=</span> <span class="n">PTable</span><span class="p">(</span><span class="n">ItemTable</span><span class="o">.</span><span class="n">__tablename__</span><span class="p">)</span>
-<a id="__codelineno-0-638" name="__codelineno-0-638"></a>    <span class="n">query</span> <span class="o">=</span> <span class="p">(</span>
-<a id="__codelineno-0-639" name="__codelineno-0-639"></a>        <span class="n">Query</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="p">)</span>
-<a id="__codelineno-0-640" name="__codelineno-0-640"></a>        <span class="o">.</span><span class="n">select</span><span class="p">(</span>
-<a id="__codelineno-0-641" name="__codelineno-0-641"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">item_id</span><span class="p">,</span>
-<a id="__codelineno-0-642" name="__codelineno-0-642"></a>            <span class="n">item</span><span class="o">.</span><span class="n">title</span><span class="o">.</span><span class="n">as_</span><span class="p">(</span><span class="s2">&quot;item_title&quot;</span><span class="p">),</span>
-<a id="__codelineno-0-643" name="__codelineno-0-643"></a>        <span class="p">)</span>
-<a id="__codelineno-0-644" name="__codelineno-0-644"></a>        <span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">item</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">article_id</span> <span class="o">==</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">item_id</span><span class="p">)</span>
-<a id="__codelineno-0-645" name="__codelineno-0-645"></a>    <span class="p">)</span>
-<a id="__codelineno-0-646" name="__codelineno-0-646"></a>    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_list_by_field</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="s2">&quot;quest_id&quot;</span><span class="p">,</span> <span class="n">quest_id</span><span class="p">,</span> <span class="n">base_query</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-628">628</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-629">629</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-630">630</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-631">631</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-632">632</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-633">633</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-634">634</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-635">635</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-636">636</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-637">637</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-638">638</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-639">639</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-640">640</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-641">641</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-642">642</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-643">643</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-644">644</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-645">645</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-646">646</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-647">647</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-648">648</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-628" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-628"></a><span class="nd">@classmethod</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-629" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-629"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_list_by_quest_id</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">conn</span><span class="p">:</span> <span class="n">Connection</span> <span class="o">|</span> <span class="n">Cursor</span><span class="p">,</span> <span class="n">quest_id</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Row</span><span class="p">]</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-630" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-630"></a><span class="w">    </span><span class="sd">"""Get all entries related to a specific quest, joining item titles.</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-631" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-631"></a>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-632" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-632"></a><span class="sd">    Args:</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-633" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-633"></a><span class="sd">        conn: A connection to the database.</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-634" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-634"></a><span class="sd">        quest_id: The article ID of the quest.</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-635" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-635"></a>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-636" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-636"></a><span class="sd">    Returns:</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-637" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-637"></a><span class="sd">        The rows matching the criteria.</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-638" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-638"></a><span class="sd">    """</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-639" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-639"></a>    <span class="n">item</span> <span class="o">=</span> <span class="n">PTable</span><span class="p">(</span><span class="n">ItemTable</span><span class="o">.</span><span class="n">__tablename__</span><span class="p">)</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-640" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-640"></a>    <span class="n">query</span> <span class="o">=</span> <span class="p">(</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-641" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-641"></a>        <span class="n">Query</span><span class="o">.</span><span class="n">from_</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="p">)</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-642" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-642"></a>        <span class="o">.</span><span class="n">select</span><span class="p">(</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-643" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-643"></a>            <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">item_id</span><span class="p">,</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-644" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-644"></a>            <span class="n">item</span><span class="o">.</span><span class="n">title</span><span class="o">.</span><span class="n">as_</span><span class="p">(</span><span class="s2">"item_title"</span><span class="p">),</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-645" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-645"></a>        <span class="p">)</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-646" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-646"></a>        <span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">item</span><span class="p">)</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">article_id</span> <span class="o">==</span> <span class="bp">cls</span><span class="o">.</span><span class="n">__table__</span><span class="o">.</span><span class="n">item_id</span><span class="p">)</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-647" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-647"></a>    <span class="p">)</span>
+<a id="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-648" name="tibiawikisql.schema.QuestRewardTable.get_list_by_quest_id--source--__codelineno-0-648"></a>    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_list_by_field</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span> <span class="s2">"quest_id"</span><span class="p">,</span> <span class="n">quest_id</span><span class="p">,</span> <span class="n">base_query</span><span class="o">=</span><span class="n">query</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -5292,25 +5248,25 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>tibiawikisql/schema.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-713">713</a></span>
-<span class="normal"><a href="#__codelineno-0-714">714</a></span>
-<span class="normal"><a href="#__codelineno-0-715">715</a></span>
-<span class="normal"><a href="#__codelineno-0-716">716</a></span>
-<span class="normal"><a href="#__codelineno-0-717">717</a></span>
-<span class="normal"><a href="#__codelineno-0-718">718</a></span>
-<span class="normal"><a href="#__codelineno-0-719">719</a></span>
-<span class="normal"><a href="#__codelineno-0-720">720</a></span>
-<span class="normal"><a href="#__codelineno-0-721">721</a></span>
-<span class="normal"><a href="#__codelineno-0-722">722</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-713" name="__codelineno-0-713"></a><span class="k">def</span><span class="w"> </span><span class="nf">create_tables</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n">Connection</span> <span class="o">|</span> <span class="n">Cursor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<a id="__codelineno-0-714" name="__codelineno-0-714"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Create all the tables in the database.</span>
-<a id="__codelineno-0-715" name="__codelineno-0-715"></a>
-<a id="__codelineno-0-716" name="__codelineno-0-716"></a><span class="sd">    Args:</span>
-<a id="__codelineno-0-717" name="__codelineno-0-717"></a><span class="sd">        conn: A connection to the database.</span>
-<a id="__codelineno-0-718" name="__codelineno-0-718"></a>
-<a id="__codelineno-0-719" name="__codelineno-0-719"></a><span class="sd">    &quot;&quot;&quot;</span>
-<a id="__codelineno-0-720" name="__codelineno-0-720"></a>    <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">Table</span><span class="o">.</span><span class="n">all_tables</span><span class="p">():</span>
-<a id="__codelineno-0-721" name="__codelineno-0-721"></a>        <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">get_drop_statement</span><span class="p">())</span>
-<a id="__codelineno-0-722" name="__codelineno-0-722"></a>        <span class="n">conn</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">get_create_table_statement</span><span class="p">())</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#tibiawikisql.schema.create_tables--source--__codelineno-0-715">715</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.create_tables--source--__codelineno-0-716">716</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.create_tables--source--__codelineno-0-717">717</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.create_tables--source--__codelineno-0-718">718</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.create_tables--source--__codelineno-0-719">719</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.create_tables--source--__codelineno-0-720">720</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.create_tables--source--__codelineno-0-721">721</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.create_tables--source--__codelineno-0-722">722</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.create_tables--source--__codelineno-0-723">723</a></span>
+<span class="normal"><a href="#tibiawikisql.schema.create_tables--source--__codelineno-0-724">724</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="tibiawikisql.schema.create_tables--source--__codelineno-0-715" name="tibiawikisql.schema.create_tables--source--__codelineno-0-715"></a><span class="k">def</span><span class="w"> </span><span class="nf">create_tables</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span> <span class="n">Connection</span> <span class="o">|</span> <span class="n">Cursor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="tibiawikisql.schema.create_tables--source--__codelineno-0-716" name="tibiawikisql.schema.create_tables--source--__codelineno-0-716"></a><span class="w">    </span><span class="sd">"""Create all the tables in the database.</span>
+<a id="tibiawikisql.schema.create_tables--source--__codelineno-0-717" name="tibiawikisql.schema.create_tables--source--__codelineno-0-717"></a>
+<a id="tibiawikisql.schema.create_tables--source--__codelineno-0-718" name="tibiawikisql.schema.create_tables--source--__codelineno-0-718"></a><span class="sd">    Args:</span>
+<a id="tibiawikisql.schema.create_tables--source--__codelineno-0-719" name="tibiawikisql.schema.create_tables--source--__codelineno-0-719"></a><span class="sd">        conn: A connection to the database.</span>
+<a id="tibiawikisql.schema.create_tables--source--__codelineno-0-720" name="tibiawikisql.schema.create_tables--source--__codelineno-0-720"></a>
+<a id="tibiawikisql.schema.create_tables--source--__codelineno-0-721" name="tibiawikisql.schema.create_tables--source--__codelineno-0-721"></a><span class="sd">    """</span>
+<a id="tibiawikisql.schema.create_tables--source--__codelineno-0-722" name="tibiawikisql.schema.create_tables--source--__codelineno-0-722"></a>    <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">Table</span><span class="o">.</span><span class="n">all_tables</span><span class="p">():</span>
+<a id="tibiawikisql.schema.create_tables--source--__codelineno-0-723" name="tibiawikisql.schema.create_tables--source--__codelineno-0-723"></a>        <span class="n">conn</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">get_drop_statement</span><span class="p">())</span>
+<a id="tibiawikisql.schema.create_tables--source--__codelineno-0-724" name="tibiawikisql.schema.create_tables--source--__codelineno-0-724"></a>        <span class="n">conn</span><span class="o">.</span><span class="n">executescript</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">get_create_table_statement</span><span class="p">())</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -5336,6 +5292,8 @@
 
 
 
+
+
                 
               </article>
             </div>
@@ -5346,7 +5304,7 @@
         
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
   Back to top
 </button>
         
@@ -5362,7 +5320,7 @@
           <a href="../parsers/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Parsers">
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
@@ -5387,7 +5345,7 @@
             </div>
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </a>
         
@@ -5399,14 +5357,16 @@
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      &copy; 2025 Allan Galarza<br> <a href="https://www.tibia.com">Tibia</a> is made by <a href="https://www.cipsoft.com/">CipSoft</a>, all Tibia content is copyrighted by <a href="https://www.cipsoft.com/">CipSoft GmbH</a>.<br> The data collected by this library is provided by <a href="https://tibia.fandom.com/">TibiaWiki</a>.
+      &copy; 2026 Allan Galarza<br>
+<a href="https://www.tibia.com">Tibia</a> is made by <a href="https://www.cipsoft.com/">CipSoft</a>, all Tibia content is copyrighted by <a href="https://www.cipsoft.com/">CipSoft GmbH</a>.<br>
+The data collected by this library is provided by <a href="https://tibia.fandom.com/">TibiaWiki</a>.
 
     </div>
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -5422,7 +5382,7 @@
       
     
     <a href="https://github.com/Galarzaa90/tibiawiki-sql" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
     </a>
   
     
@@ -5433,7 +5393,7 @@
       
     
     <a href="https://pypi.org/project/tibiawikisql/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M23.922 13.58v3.912L20.55 18.72l-.078.055.052.037 3.45-1.256.026-.036v-3.997l-.053-.036-.025.092zm-.301-7.962-3.04 1.107v3.912l3.339-1.215V5.509zm.299 7.839V9.544l-3.336 1.215v3.913zm-3.45 1.253V10.8l-3.3 1.2v3.913zm-3.436 5.286v-3.912l-3.313 1.206v3.912zm.136-3.939v3.868l3.314-1.206V14.85zm2.093 1.882c-.367.134-.663-.074-.663-.463s.296-.814.663-.947c.365-.133.662.075.662.464s-.297.814-.662.946m-6.038-8.624.365-.132-3.285-1.197-3.323 1.21.102.037 3.184 1.16zm7.282 1.349V6.751L17.17 7.965v3.913zm-3.449 1.254V8.005l-3.302 1.202v3.912zm-3.415-2.672-3.336 1.215v3.913l3.336-1.215zm-6.736 3.919 3.322 1.209v-3.913L6.907 9.252zm3.433-5.292 3.281 1.193V5.198l-3.28-1.193zm10.167-5.158L17.19 3.922v3.913l3.317-1.207zM16.95 3.903 13.724 2.73l-3.269 1.19 3.225 1.174zm-1.585.703-1.624.592v3.868l3.317-1.207V3.991zm-.391 2.778c-.367.134-.662-.074-.662-.464s.295-.813.662-.946c.366-.133.663.074.663.464s-.297.813-.663.946M10.229 18.41v-3.914l-3.322-1.209V17.2zm3.449-1.228v-3.913l-3.371 1.227v3.913zm.078-.028 3.3-1.2V12.04l-3.3 1.2zm-.078 4.063-3.371 1.227v-3.912h-.078v3.912l-3.322-1.209v-3.913l-.053-.058-.025-.06-3.336-1.21v-3.948l.034.013 3.287 1.196.015-.078-3.261-1.187 3.26-1.187v-.109L3.876 9.62l-.307-.112 3.26-1.188v.877l.079-.055V6.769l3.257 1.185.058-.061L7.084 6.75l-.102-.037 3.24-1.179v-.083L6.854 6.677v.018l-.025.018v1.523L3.44 9.47v.02l-.025.017v4.007l-3.39 1.233v.019L0 14.784v3.995l.025.037 3.4 1.237.008-.006.007.01 3.4 1.238.008-.006.006.01 3.4 1.237.014-.009.012.01 3.45-1.256.026-.037zM3.493 9.563l3.257 1.185-3.257 1.187V9.562zM3.4 19.96.078 18.752v-3.913l2.361.86.96.349zm.015-3.99-3.08-1.12-.182-.066 3.262-1.187zm3.399 5.231-3.321-1.209V16.08l3.321 1.209zM23.791 5.434l-3.21-1.17v2.338zm-3.404-2.791-3.24-1.18-3.27 1.19 3.247 1.182z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>PyPI</title><path d="M23.922 13.58v3.912L20.55 18.72l-.078.055.052.037 3.45-1.256.026-.036v-3.997l-.053-.036-.025.092zm-.301-7.962-3.04 1.107v3.912l3.339-1.215V5.509zm.299 7.839V9.544l-3.336 1.215v3.913zm-3.45 1.253V10.8l-3.3 1.2v3.913zm-3.436 5.286v-3.912l-3.313 1.206v3.912zm.136-3.939v3.868l3.314-1.206V14.85zm2.093 1.882c-.367.134-.663-.074-.663-.463s.296-.814.663-.947c.365-.133.662.075.662.464s-.297.814-.662.946m-6.038-8.624.365-.132-3.285-1.197-3.323 1.21.102.037 3.184 1.16zm7.282 1.349V6.751L17.17 7.965v3.913zm-3.449 1.254V8.005l-3.302 1.202v3.912zm-3.415-2.672-3.336 1.215v3.913l3.336-1.215zm-6.736 3.919 3.322 1.209v-3.913L6.907 9.252zm3.433-5.292 3.281 1.193V5.198l-3.28-1.193zm10.167-5.158L17.19 3.922v3.913l3.317-1.207zM16.95 3.903 13.724 2.73l-3.269 1.19 3.225 1.174zm-1.585.703-1.624.592v3.868l3.317-1.207V3.991zm-.391 2.778c-.367.134-.662-.074-.662-.464s.295-.813.662-.946c.366-.133.663.074.663.464s-.297.813-.663.946M10.229 18.41v-3.914l-3.322-1.209V17.2zm3.449-1.228v-3.913l-3.371 1.227v3.913zm.078-.028 3.3-1.2V12.04l-3.3 1.2zm-.078 4.063-3.371 1.227v-3.912h-.078v3.912l-3.322-1.209v-3.913l-.053-.058-.025-.06-3.336-1.21v-3.948l.034.013 3.287 1.196.015-.078-3.261-1.187 3.26-1.187v-.109L3.876 9.62l-.307-.112 3.26-1.188v.877l.079-.055V6.769l3.257 1.185.058-.061L7.084 6.75l-.102-.037 3.24-1.179v-.083L6.854 6.677v.018l-.025.018v1.523L3.44 9.47v.02l-.025.017v4.007l-3.39 1.233v.019L0 14.784v3.995l.025.037 3.4 1.237.008-.006.007.01 3.4 1.238.008-.006.006.01 3.4 1.237.014-.009.012.01 3.45-1.256.026-.037zM3.493 9.563l3.257 1.185-3.257 1.187V9.562zM3.4 19.96.078 18.752v-3.913l2.361.86.96.349zm.015-3.99-3.08-1.12-.182-.066 3.262-1.187zm3.399 5.231-3.321-1.209V16.08l3.321 1.209zM23.791 5.434l-3.21-1.17v2.338zm-3.404-2.791-3.24-1.18-3.27 1.19 3.247 1.182z"/></svg>
     </a>
   
     
@@ -5444,7 +5404,7 @@
       
     
     <a href="https://hub.docker.com/r/galarzaa90/tibiawiki-sql" target="_blank" rel="noopener" title="hub.docker.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M349.9 236.3h-66.1v-59.4h66.1zm0-204.3h-66.1v60.7h66.1zm78.2 144.8H362v59.4h66.1zm-156.3-72.1h-66.1v60.1h66.1zm78.1 0h-66.1v60.1h66.1zm276.8 100c-14.4-9.7-47.6-13.2-73.1-8.4-3.3-24-16.7-44.9-41.1-63.7l-14-9.3-9.3 14c-18.4 27.8-23.4 73.6-3.7 103.8-8.7 4.7-25.8 11.1-48.4 10.7H2.4c-8.7 50.8 5.8 116.8 44 162.1 37.1 43.9 92.7 66.2 165.4 66.2 157.4 0 273.9-72.5 328.4-204.2 21.4.4 67.6.1 91.3-45.2 1.5-2.5 6.6-13.2 8.5-17.1zm-511.1-27.9h-66v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1zm78.1 0h-66.1v59.4h66.1zm-78.1-72.1h-66.1v60.1h66.1z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M349.9 236.3h-66.1v-59.4h66.1zm0-204.3h-66.1v60.7h66.1zm78.2 144.8H362v59.4h66.1zm-156.3-72.1h-66.1v60.1h66.1zm78.1 0h-66.1v60.1h66.1zm276.8 100c-14.4-9.7-47.6-13.2-73.1-8.4-3.3-24-16.7-44.9-41.1-63.7l-14-9.3-9.3 14c-18.4 27.8-23.4 73.6-3.7 103.8-8.7 4.7-25.8 11.1-48.4 10.7H2.4c-8.7 50.8 5.8 116.8 44 162.1 37.1 43.9 92.7 66.2 165.4 66.2 157.4 0 273.9-72.5 328.4-204.2 21.4.4 67.6.1 91.3-45.2 1.5-2.5 6.6-13.2 8.5-17.1zm-511.1-27.9h-66v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1zm78.1 0h-66.1v59.4h66.1zm-78.1-72.1h-66.1v60.1h66.1z"/></svg>
     </a>
   
 </div>
@@ -5454,20 +5414,26 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.instant", "navigation.instant.progress", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "search.suggest", "search.highlight", "search.share", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.footer","navigation.instant","navigation.instant.progress","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.tracking","search.suggest","search.highlight","search.share","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
       
     
   </body>
