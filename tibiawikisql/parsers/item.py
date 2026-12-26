@@ -101,6 +101,7 @@ class ItemParser(BaseParser):
         "elemental_bond": "elementalbond",
         "mantra": "mantra",
         "base_power": "basepower",
+        "slot": "slot",
         "cooldown": "cooldown",
         "wrappable": "wrappable",
     }
