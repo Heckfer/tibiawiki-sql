@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added `slot` to item attributes.
+
 ## 9.0.0 (2026-07-22)
 
 - Fix NPC offers with thousand separators not being parsed properly (e.g. NPC Coco)

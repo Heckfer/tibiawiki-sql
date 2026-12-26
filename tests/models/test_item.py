@@ -55,6 +55,19 @@ class TestItemParser(unittest.TestCase):
         self.assertEqual("+2", item.attributes_dict["magic_level"])
         self.assertEqual("+1", item.attributes_dict["magic_level_fire"])
 
+    def test_item_parser_from_article_slot(self):
+        article = Article(
+            article_id=1,
+            title="Ruby Necklace",
+            timestamp=datetime.datetime.fromisoformat("2018-08-20T04:33:15+00:00"),
+            content=load_resource("content_item_slot.txt"),
+        )
+
+        item = ItemParser.from_article(article)
+
+        self.assertIsInstance(item, Item)
+        self.assertEqual("Neck", item.attributes_dict.get("slot"))
+
     def test_item_parser_from_article_damage_reflection(self):
         article = Article(
             article_id=1,
