@@ -13,6 +13,8 @@ import requests
 from colorama import Fore, Style
 from pypika import Parameter, SQLLiteQuery as Query, Table
 
+from tibiawikisql import __version__
+
 OUTFIT_NAME_TEMPLATES = [
     "Outfit %s Male.gif",
     "Outfit %s Male Addon 1.gif",
@@ -26,6 +28,12 @@ OUTFIT_NAME_TEMPLATES = [
 
 MAX_CONSECUTIVE_FAILURES = 10
 """Failed downloads in a row after which the image server is considered unavailable."""
+
+IMAGE_HOST = "static.wikia.nocookie.net"
+"""The server hosting TibiaWiki's images."""
+
+IMAGE_COOKIE_VARIABLE = "FANDOM_IMAGE_COOKIE"
+"""Environment variable with the value of a cookie provided by Fandom to download images."""
 
 OUTFIT_ADDON_SEQUENCE = (0, 1, 2, 3) * 2
 OUTFIT_SEX_SEQUENCE = ["Male"] * 4 + ["Female"] * 4
@@ -45,6 +53,16 @@ def save_cache_info(folder_name: str, cache_info: dict[str, datetime.datetime]) 
     """Store image cache metadata for a folder."""
     with open(f"images/{folder_name}/cache_info.json", "w") as f:
         json.dump({k: v.isoformat() for k, v in cache_info.items()}, f)
+
+
+def create_image_session() -> requests.Session:
+    """Create a session to download images from TibiaWiki, identified as this tool."""
+    session = requests.Session()
+    session.headers.update({"User-Agent": f"tibiawikisql/{__version__}"})
+    cookie = os.environ.get(IMAGE_COOKIE_VARIABLE)
+    if cookie:
+        session.cookies.set("__cf_bm", cookie, domain=IMAGE_HOST, path="/", secure=True)
+    return session
 
 
 def fetch_image(session: requests.Session, folder: str, image: Any) -> bytes:
@@ -84,7 +102,7 @@ def save_images(
     fetch_count = 0
     failed: list[str] = []
     generator = wiki_client.get_images_info(titles)
-    session = requests.Session()
+    session = create_image_session()
     with (
         timed() as t,
         progress_bar(generator, len(titles), f"Fetching {key} images", item_show_func=img_label) as bar,
@@ -144,7 +162,7 @@ def save_walkthrough_images(
     cache_count = 0
     consecutive_failures = 0
     failed: list[str] = []
-    session = requests.Session()
+    session = create_image_session()
     with (
         timed() as t,
         progress_bar(rows, len(rows), "Fetching walkthrough images", item_show_func=lambda r: r[0] if r else "") as bar,
@@ -273,7 +291,7 @@ def save_outfit_images(
 
     cache_info = get_cache_info(table)
     titles, image_info = generate_outfit_image_names(results)
-    session = requests.Session()
+    session = create_image_session()
     generator = wiki_client.get_images_info(titles)
     cache_count = 0
     fetch_count = 0

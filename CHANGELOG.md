@@ -6,6 +6,8 @@
 - Added `quest_walkthrough_file` table, with the images and videos used in walkthroughs.
 - Added `aliases`, `quest_log_name`, `history`, `level_note`, `rewards_description`, `dangers_description` and
   `is_partially_premium` to quests.
+- Image downloads now identify themselves as `tibiawikisql/<version>`.
+- Added `FANDOM_IMAGE_COOKIE` environment variable, to download images with a cookie provided by Fandom.
 - Fix `Quest.quest_log` being false when the article has the name of the quest log entry.
 
 ## 9.0.0 (2026-07-22)
