@@ -48,7 +48,6 @@ REQUIREMENT_PARAMETERS = {
 LOOT_PARAMETERS = ("bestloot", "bestloot2", "bestloot3", "bestloot4", "bestloot5")
 IMAGE_PARAMETERS = ("map", "map2", "map3", "map4")
 RATINGS = ("very bad", "bad", "average", "good", "very good")
-UNKNOWN_VALUES = ("", "?", "--", "unknown")
 
 number_pattern = re.compile(r"\d+")
 
@@ -114,24 +113,17 @@ def parse_requirements(template: Template, hunting_place_id: int, area_order: in
     requirements = []
     for vocation, parameters in REQUIREMENT_PARAMETERS.items():
         values = {}
-        notes = []
         for field, names in parameters.items():
-            text = get_requirement_text(template, names)
-            if text.lower() in UNKNOWN_VALUES:
-                continue
-            number = number_pattern.search(text)
+            number = number_pattern.search(get_requirement_text(template, names))
             if number:
                 values[field] = int(number.group())
-            if not text.isdecimal():
-                notes.append(f"{field.replace('_', ' ').capitalize()}: {text}")
-        if not values and not notes:
+        if not values:
             continue
         requirements.append(HuntingPlaceRequirement(
             hunting_place_id=hunting_place_id,
             area_order=area_order,
             area_name=area_name or None,
             vocation=vocation,
-            notes="; ".join(notes) or None,
             **values,
         ))
     return requirements

@@ -134,14 +134,14 @@ class TestHuntingPlaceParser(unittest.TestCase):
         place = parse_resource("content_hunting_place.txt")
 
         requirements = [
-            (r.area_order, r.area_name, r.vocation, r.level, r.attack_skill, r.defense_skill, r.magic_level, r.notes)
+            (r.area_order, r.area_name, r.vocation, r.level, r.attack_skill, r.defense_skill, r.magic_level)
             for r in place.requirements
         ]
         self.assertEqual(
             [
-                (0, None, "knight", 20, 40, 40, None, None),
-                (0, None, "paladin", 20, 40, None, None, None),
-                (0, None, "mage", 13, None, None, None, None),
+                (0, None, "knight", 20, 40, 40, None),
+                (0, None, "paladin", 20, 40, None, None),
+                (0, None, "mage", 13, None, None, None),
             ],
             requirements,
         )
@@ -168,14 +168,12 @@ class TestHuntingPlaceParser(unittest.TestCase):
     def test_requirements_that_are_not_numbers(self):
         place = parse(
             "{{Infobox Hunt|name=A|lvlknights=60+|skknights=95 ([[Fire Damage|Fire]])|lvlpaladins=?|defpaladins=--"
-            "|lvlmages=70|defmages=Death}}",
+            "|lvlmages=70|defmages=Death|lvlmonks=Any}}",
         )
 
         knight, mage = place.requirements
         self.assertEqual((60, 95), (knight.level, knight.attack_skill))
-        self.assertEqual("Level: 60+; Attack skill: 95 (Fire)", knight.notes)
         self.assertEqual((70, None), (mage.level, mage.defense_skill))
-        self.assertEqual("Defense skill: Death", mage.notes)
 
     def test_ratings(self):
         cases = (

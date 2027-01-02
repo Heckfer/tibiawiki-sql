@@ -59,8 +59,6 @@ class HuntingPlaceRequirement(RowModel, table=HuntingPlaceRequirementTable):
     """The recommended shielding."""
     magic_level: int | None = None
     """The recommended magic level."""
-    notes: str | None = None
-    """The values that are more than a number, as written in the article."""
 
 
 class HuntingPlaceImage(RowModel, table=HuntingPlaceImageTable):

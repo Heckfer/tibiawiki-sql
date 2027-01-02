@@ -296,7 +296,6 @@ class HuntingPlaceRequirementTable(Table, table_name="hunting_place_requirement"
     attack_skill = Column(Integer)
     defense_skill = Column(Integer)
     magic_level = Column(Integer)
-    notes = Column(Text)
 
 
 class HuntingPlaceLootTable(Table, table_name="hunting_place_loot"):

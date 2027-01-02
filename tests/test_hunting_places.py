@@ -93,9 +93,9 @@ class TestHuntingPlaces(unittest.TestCase):
         self.generate("{{Infobox Hunt|name=Cellar|lvlknights=20|skknights=40|lvlmages=13|defmages=Fire}}", {})
 
         place = HuntingPlace.get_by_title(self.conn, "Cellar")
-        requirements = [(r.area_order, r.vocation, r.level, r.attack_skill, r.notes) for r in place.requirements]
+        requirements = [(r.area_order, r.vocation, r.level, r.attack_skill) for r in place.requirements]
         self.assertCountEqual(
-            [(0, "knight", 20, 40, None), (0, "mage", 13, None, "Defense skill: Fire")],
+            [(0, "knight", 20, 40), (0, "mage", 13, None)],
             requirements,
         )
 

@@ -351,11 +351,10 @@ Only filled with `-p`/`--include-hunting-place-images`.
 | area_order       | `INTEGER` / `PRIMARY` | The position of the area in the article. The hunting place as a whole is 0.         |
 | vocation         | `TEXT` / `PRIMARY`    | `knight`, `paladin`, `mage` or `monk`. Vocations without any information have no row. |
 | area_name        | `TEXT`                | The part of the hunting place this is for, if it has a name.                        |
-| level            | `INTEGER`             | The recommended level.                                                              |
+| level            | `INTEGER`             | The recommended level. Like the skills, only the number is kept, e.g. 60 for `60+`. |
 | attack_skill     | `INTEGER`             | The recommended weapon skill. Distance fighting for paladins, fist fighting for monks. |
 | defense_skill    | `INTEGER`             | The recommended shielding.                                                          |
 | magic_level      | `INTEGER`             | The recommended magic level.                                                        |
-| notes            | `TEXT`                | The values that are more than a number, e.g. `Level: 60+`.                          |
 
 
 
