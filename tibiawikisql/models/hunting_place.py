@@ -1,3 +1,4 @@
+import datetime
 from sqlite3 import Connection, Cursor
 from typing import Any
 
@@ -6,7 +7,13 @@ from typing_extensions import Self
 
 from tibiawikisql.api import WikiEntry
 from tibiawikisql.models.base import RowModel, WithStatus, WithVersion
-from tibiawikisql.schema import HuntingPlaceCreatureTable, HuntingPlaceTable
+from tibiawikisql.schema import (
+    HuntingPlaceCreatureTable,
+    HuntingPlaceImageTable,
+    HuntingPlaceLootTable,
+    HuntingPlaceRequirementTable,
+    HuntingPlaceTable,
+)
 
 
 class HuntingPlaceCreature(RowModel, table=HuntingPlaceCreatureTable):
@@ -22,9 +29,56 @@ class HuntingPlaceCreature(RowModel, table=HuntingPlaceCreatureTable):
     """The position of the creature in the hunting place's list, starting at 0."""
 
 
+class HuntingPlaceLoot(RowModel, table=HuntingPlaceLootTable):
+    """A notable item dropped in a hunting place."""
+
+    hunting_place_id: int
+    """The article id of the hunting place."""
+    item_id: int | None = None
+    """The article id of the item. Unknown until the name used in the article is resolved."""
+    item_title: str
+    """The title of the item."""
+
+
+class HuntingPlaceRequirement(RowModel, table=HuntingPlaceRequirementTable):
+    """The recommended level and skills for a vocation."""
+
+    hunting_place_id: int
+    """The article id of the hunting place."""
+    area_order: int
+    """The position of the area in the article. The hunting place as a whole is 0."""
+    area_name: str | None = None
+    """The part of the hunting place this applies to, if it has a name."""
+    vocation: str
+    """The vocation: `knight`, `paladin`, `mage` or `monk`."""
+    level: int | None = None
+    """The recommended level."""
+    attack_skill: int | None = None
+    """The recommended weapon skill. For paladins it is distance fighting, and for monks, fist fighting."""
+    defense_skill: int | None = None
+    """The recommended shielding."""
+    magic_level: int | None = None
+    """The recommended magic level."""
+
+
+class HuntingPlaceImage(RowModel, table=HuntingPlaceImageTable):
+    """A map or picture of a hunting place."""
+
+    hunting_place_id: int
+    """The article id of the hunting place."""
+    sort_order: int
+    """The position of the image in the article, starting at 0."""
+    name: str | None = None
+    """The name of the file. It is used to download the image, and is not saved in the database."""
+    image: bytes | None = Field(None, exclude=True)
+    """The bytes of the image. Unknown until it is downloaded."""
+
+
 class HuntingPlace(WikiEntry, WithStatus, WithVersion, RowModel, table=HuntingPlaceTable):
     """Represents a place where creatures can be hunted."""
 
+    timestamp: datetime.datetime | None = None
+    """The date of the article's last edit. It is not saved in the database."""
     name: str | None
     """The name of the hunting place."""
     city: str | None
@@ -37,15 +91,36 @@ class HuntingPlace(WikiEntry, WithStatus, WithVersion, RowModel, table=HuntingPl
     """The Y coordinate of the hunting place."""
     z: int | None = None
     """The Z coordinate of the hunting place."""
+    experience_rating: int | None = None
+    """How good the experience is, from 1 (very bad) to 5 (very good)."""
+    loot_rating: int | None = None
+    """How good the loot is, from 1 (very bad) to 5 (very good)."""
+    requirements: list[HuntingPlaceRequirement] = Field(default_factory=list)
+    """The recommended level and skills of every vocation."""
     creatures: list[HuntingPlaceCreature] = Field(default_factory=list)
     """The creatures found in the hunting place, starting with the one that represents it.
 
-    They are not saved by `insert`, as their names have to be resolved first.
-    See [tibiawikisql.tasks.hunting_place_creatures][]."""
+    Creatures, loot and images are not saved by `insert`, as their names have to be resolved first.
+    See [tibiawikisql.tasks.hunting_places][]."""
+    loot: list[HuntingPlaceLoot] = Field(default_factory=list)
+    """The notable items dropped in the hunting place."""
+    images: list[HuntingPlaceImage] = Field(default_factory=list)
+    """The maps and pictures of the hunting place."""
+
+    def insert(self, conn: Connection | Cursor) -> None:
+        """Insert the hunting place and its requirements.
+
+        Args:
+            conn: A cursor or connection to the database.
+
+        """
+        super().insert(conn)
+        for requirement in self.requirements:
+            requirement.insert(conn)
 
     @classmethod
     def get_one_by_field(cls, conn: Connection | Cursor, field: str, value: Any, use_like: bool = False) -> Self | None:
-        """Get a single hunting place matching the field's value, with its creatures.
+        """Get a single hunting place matching the field's value, with its related entries.
 
         Args:
             conn: A connection or cursor of the database.
@@ -62,4 +137,12 @@ class HuntingPlace(WikiEntry, WithStatus, WithVersion, RowModel, table=HuntingPl
             return None
         rows = HuntingPlaceCreatureTable.get_list_by_hunting_place_id(conn, hunting_place.article_id)
         hunting_place.creatures = [HuntingPlaceCreature.from_row(row) for row in rows]
+        rows = HuntingPlaceLootTable.get_list_by_hunting_place_id(conn, hunting_place.article_id)
+        hunting_place.loot = [HuntingPlaceLoot.from_row(row) for row in rows]
+        hunting_place.requirements = HuntingPlaceRequirement.get_list_by_field(
+            conn, "hunting_place_id", hunting_place.article_id, sort_by="area_order",
+        )
+        hunting_place.images = HuntingPlaceImage.get_list_by_field(
+            conn, "hunting_place_id", hunting_place.article_id, sort_by="sort_order",
+        )
         return hunting_place

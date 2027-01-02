@@ -2,18 +2,27 @@
 from __future__ import annotations
 
 import html
+import re
 from typing import TYPE_CHECKING, Any, ClassVar
 
 import mwparserfromhell
 
 from tibiawikisql.errors import TemplateNotFoundError
-from tibiawikisql.models.hunting_place import HuntingPlace, HuntingPlaceCreature
+from tibiawikisql.models.hunting_place import (
+    HuntingPlace,
+    HuntingPlaceCreature,
+    HuntingPlaceImage,
+    HuntingPlaceLoot,
+    HuntingPlaceRequirement,
+)
 from tibiawikisql.parsers.base import AttributeParser, BaseParser
 from tibiawikisql.schema import HuntingPlaceTable
 from tibiawikisql.utils import clean_links, convert_tibiawiki_position, find_template, find_templates, strip_code
-from tibiawikisql.walkthrough import normalize_title
+from tibiawikisql.walkthrough import normalize_file_name, normalize_title
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+
     from mwparserfromhell.nodes import Template
 
     from tibiawikisql.api import Article
@@ -22,6 +31,25 @@ POSITION_TEMPLATE = "Mapper Coords"
 CREATURES_TEMPLATE = "CreatureList"
 DEFAULT_POSITION_TEXT = "here"
 """The text displayed by the wiki for positions without one."""
+
+REQUIREMENTS_TEMPLATE = "Infobox Hunt Skills"
+REQUIREMENT_PARAMETERS = {
+    "knight": {"level": ("lvlknights",), "attack_skill": ("skknights",), "defense_skill": ("defknights",)},
+    "paladin": {"level": ("lvlpaladins",), "attack_skill": ("skpaladins",), "defense_skill": ("defpaladins",)},
+    "mage": {"level": ("lvlmages",), "magic_level": ("skmages",), "defense_skill": ("defmages",)},
+    "monk": {
+        "level": ("lvlmonks", "lvlmonk"),
+        "attack_skill": ("skmonks", "skmonk"),
+        "magic_level": ("defmonks", "mlmonk"),
+    },
+}
+"""The parameters with the requirements of every vocation."""
+
+LOOT_PARAMETERS = ("bestloot", "bestloot2", "bestloot3", "bestloot4", "bestloot5")
+IMAGE_PARAMETERS = ("map", "map2", "map3", "map4")
+RATINGS = ("very bad", "bad", "average", "good", "very good")
+
+number_pattern = re.compile(r"\d+")
 
 VALID_X = range(31744, 34304)
 VALID_Y = range(30976, 33024)
@@ -70,6 +98,53 @@ def find_creature_names(content: str) -> list[str]:
     ]
 
 
+def parse_rating(text: str, stars: str) -> int | None:
+    """Get a rating from 1 to 5. Like in the wiki, the stars have priority over the text."""
+    stars = stars.strip()
+    if stars in ("1", "2", "3", "4", "5"):
+        return int(stars)
+    label = clean_links(text).lower()
+    return RATINGS.index(label) + 1 if label in RATINGS else None
+
+
+def parse_requirements(template: Template, hunting_place_id: int, area_order: int) -> list[HuntingPlaceRequirement]:
+    """Get the requirements of every vocation that has any in a template."""
+    area_name = clean_links(str(template.get("areaname").value)) if template.has("areaname") else None
+    requirements = []
+    for vocation, parameters in REQUIREMENT_PARAMETERS.items():
+        values = {}
+        for field, names in parameters.items():
+            number = number_pattern.search(get_requirement_text(template, names))
+            if number:
+                values[field] = int(number.group())
+        if not values:
+            continue
+        requirements.append(HuntingPlaceRequirement(
+            hunting_place_id=hunting_place_id,
+            area_order=area_order,
+            area_name=area_name or None,
+            vocation=vocation,
+            **values,
+        ))
+    return requirements
+
+
+def get_requirement_text(template: Template, names: Iterable[str]) -> str:
+    """Get the plain text of a requirement, or an empty string if it has none or contains other templates."""
+    for name in names:
+        if template.has(name, ignore_empty=True) and not template.get(name).value.filter_templates():
+            return strip_code(template.get(name))
+    return ""
+
+
+def get_unique_names(names: Iterable[str]) -> list[str]:
+    """Get the names that are not empty, without case-insensitive duplicates."""
+    unique_names: dict[str, str] = {}
+    for name in filter(None, names):
+        unique_names.setdefault(name.lower(), name)
+    return list(unique_names.values())
+
+
 class HuntingPlaceParser(BaseParser):
     """Parser for hunting places."""
 
@@ -108,16 +183,28 @@ class HuntingPlaceParser(BaseParser):
         position = find_position(raw_attributes.get("location", "")) or find_position(article.content)
         if position:
             row["x"], row["y"], row["z"] = position
-        main_creature = normalize_title(strip_code(mwparserfromhell.parse(raw_attributes.get("image", ""))))
-        row["creatures"] = cls._build_creatures(article, [main_creature, *find_creature_names(article.content)])
-        return row
-
-    @classmethod
-    def _build_creatures(cls, article: Article, names: list[str]) -> list[HuntingPlaceCreature]:
-        unique_names: dict[str, str] = {}
-        for name in filter(None, names):
-            unique_names.setdefault(name.lower(), name)
-        return [
-            HuntingPlaceCreature(hunting_place_id=article.article_id, creature_title=name, sort_order=i)
-            for i, name in enumerate(unique_names.values())
+        row["experience_rating"] = parse_rating(raw_attributes.get("exp", ""), raw_attributes.get("expstar", ""))
+        row["loot_rating"] = parse_rating(raw_attributes.get("loot", ""), raw_attributes.get("lootstar", ""))
+        areas = [infobox, *find_templates(str(infobox), REQUIREMENTS_TEMPLATE, recursive=True)]
+        row["requirements"] = [
+            requirement
+            for i, area in enumerate(areas)
+            for requirement in parse_requirements(area, article.article_id, i)
         ]
+        main_creature = normalize_title(get_parameter(infobox, "image"))
+        creature_names = get_unique_names([main_creature, *find_creature_names(article.content)])
+        row["creatures"] = [
+            HuntingPlaceCreature(hunting_place_id=article.article_id, creature_title=name, sort_order=i)
+            for i, name in enumerate(creature_names)
+        ]
+        item_names = get_unique_names(normalize_title(get_parameter(infobox, name)) for name in LOOT_PARAMETERS)
+        row["loot"] = [
+            HuntingPlaceLoot(hunting_place_id=article.article_id, item_title=name)
+            for name in item_names
+        ]
+        file_names = get_unique_names(normalize_file_name(get_parameter(infobox, name)) for name in IMAGE_PARAMETERS)
+        row["images"] = [
+            HuntingPlaceImage(hunting_place_id=article.article_id, name=name, sort_order=i)
+            for i, name in enumerate(file_names)
+        ]
+        return row

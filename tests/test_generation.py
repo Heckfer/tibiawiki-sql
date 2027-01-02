@@ -286,8 +286,12 @@ class TestGenerationOrchestration(unittest.TestCase):
         cases = (
             ({}, ["images"]),
             ({"include_walkthrough_images": True}, ["images", "quest_walkthrough_images"]),
+            ({"include_hunting_place_images": True}, ["images", "hunting_place_images"]),
             ({"skip_images": True}, []),
-            ({"skip_images": True, "include_walkthrough_images": True}, []),
+            (
+                {"skip_images": True, "include_walkthrough_images": True, "include_hunting_place_images": True},
+                [],
+            ),
         )
         for flags, expected in cases:
             with self.subTest(flags=flags), sqlite3.connect(":memory:") as conn:
@@ -305,6 +309,7 @@ class TestGenerationOrchestration(unittest.TestCase):
                 ):
                     generation_module.generate(conn, **flags)
                 self.assertIn("quest_walkthroughs", executed)
+                self.assertIn("hunting_place_loot", executed)
                 self.assertEqual(expected, [name for name in executed if name.endswith("images")])
 
     def test_deprecated_titles_are_retained_for_images_only(self):
@@ -426,6 +431,16 @@ class TestGenerateCommand(unittest.TestCase):
 
         self.assertEqual(0, result.exit_code, result.output)
         self.assertTrue(mock_generate.call_args.kwargs["include_deprecated_images"])
+
+    def test_include_hunting_place_images_option_is_passed_to_generate(self):
+        with patch("tibiawikisql.__main__.generation.generate") as mock_generate:
+            for option in ("-p", "--include-hunting-place-images"):
+                with self.subTest(option=option):
+                    result = self.runner.invoke(cli_module.cli, ["generate", "--db-name", ":memory:", option])
+
+                    self.assertEqual(0, result.exit_code, result.output)
+                    self.assertTrue(mock_generate.call_args.kwargs["include_hunting_place_images"])
+                    self.assertFalse(mock_generate.call_args.kwargs["include_walkthrough_images"])
 
     def test_include_walkthrough_images_option_is_passed_to_generate(self):
         with patch("tibiawikisql.__main__.generation.generate") as mock_generate:

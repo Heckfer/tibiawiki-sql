@@ -4,7 +4,13 @@ from tibiawikisql.models.achievement import Achievement
 from tibiawikisql.models.charm import Charm
 from tibiawikisql.models.creature import Creature, CreatureAbility, CreatureDrop, CreatureMaxDamage
 from tibiawikisql.models.house import House
-from tibiawikisql.models.hunting_place import HuntingPlace, HuntingPlaceCreature
+from tibiawikisql.models.hunting_place import (
+    HuntingPlace,
+    HuntingPlaceCreature,
+    HuntingPlaceImage,
+    HuntingPlaceLoot,
+    HuntingPlaceRequirement,
+)
 from tibiawikisql.models.imbuement import Imbuement, ImbuementMaterial
 from tibiawikisql.models.item import Book, Item, ItemAttribute, ItemProficiencyPerk, ItemStoreOffer, Key
 from tibiawikisql.models.mount import Mount

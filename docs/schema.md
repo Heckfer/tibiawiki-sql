@@ -24,6 +24,9 @@ The generated database has the following tables.
 | `house`                 | Contains all houses and guildhalls.                                                 |
 | `hunting_place`         | Contains information for all hunting places.                                        |
 | `hunting_place_creature` | Contains the creatures found in hunting places.                                    |
+| `hunting_place_image`   | Contains the maps and pictures of hunting places.                                   |
+| `hunting_place_loot`    | Contains the notable loot of hunting places.                                        |
+| `hunting_place_requirement` | Contains the recommended level and skills for hunting places.                   |
 | `imbuement`             | Contains information for all imbuements.                                            |
 | `imbuement_material`    | Contains the item materials for imbuements.                                         |
 | `item`                  | Contains information for all items.                                                 |
@@ -300,9 +303,10 @@ The generated database has the following tables.
 | x          | `INTEGER`             | The x coordinate of the hunting place. Either all coordinates are set or none. |
 | y          | `INTEGER`             | The y coordinate of the hunting place.                                         |
 | z          | `INTEGER`             | The z coordinate of the hunting place.                                         |
+| experience_rating | `INTEGER`      | How good the experience is, from 1 (very bad) to 5 (very good).                |
+| loot_rating | `INTEGER`            | How good the loot is, from 1 (very bad) to 5 (very good).                      |
 | version    | `TEXT`                | Client version where this hunting place was implemented.                       |
 | status     | `TEXT` / `NOT NULL`   | The status of the hunting place in game.                                       |
-| timestamp  | `TIMESTAMP`           | ISO 8601 timestamp of the article's last edit.                                 |
 
 Every article has its own row, even when several of them share the same coordinates.
 
@@ -315,6 +319,42 @@ Every article has its own row, even when several of them share the same coordina
 | hunting_place_id | `INTEGER` / `PRIMARY` | Id of the hunting place the creature is found in.                          |
 | creature_id      | `INTEGER` / `PRIMARY` | Id of the creature found in the hunting place.                             |
 | sort_order       | `INTEGER` / `NOT NULL` | The position in the list of creatures, starting at 0. The first creature is the one that represents the hunting place, if it has one. |
+
+
+
+### hunting_place_image
+
+|      Column      |         Type          |                            Description                             |
+| ---------------- | --------------------- | ------------------------------------------------------------------ |
+| hunting_place_id | `INTEGER` / `PRIMARY` | Id of the hunting place the image belongs to.                      |
+| sort_order       | `INTEGER` / `PRIMARY` | The position in the list of images, starting at 0.                 |
+| image            | `BLOB` / `NOT NULL`   | The bytes of the image.                                            |
+
+Only filled with `-p`/`--include-hunting-place-images`.
+
+
+
+### hunting_place_loot
+
+|      Column      |          Type          |                       Description                       |
+| ---------------- | ---------------------- | ------------------------------------------------------- |
+| hunting_place_id | `INTEGER` / `PRIMARY`  | Id of the hunting place the item is found in.           |
+| item_id          | `INTEGER` / `PRIMARY`  | Id of the notable item.                                 |
+
+
+
+### hunting_place_requirement
+
+|      Column      |         Type          |                                     Description                                     |
+| ---------------- | --------------------- | ----------------------------------------------------------------------------------- |
+| hunting_place_id | `INTEGER` / `PRIMARY` | Id of the hunting place the recommendation is for.                                  |
+| area_order       | `INTEGER` / `PRIMARY` | The position of the area in the article. The hunting place as a whole is 0.         |
+| vocation         | `TEXT` / `PRIMARY`    | `knight`, `paladin`, `mage` or `monk`. Vocations without any information have no row. |
+| area_name        | `TEXT`                | The part of the hunting place this is for, if it has a name.                        |
+| level            | `INTEGER`             | The recommended level. Like the skills, only the number is kept, e.g. 60 for `60+`. |
+| attack_skill     | `INTEGER`             | The recommended weapon skill. Distance fighting for paladins, fist fighting for monks. |
+| defense_skill    | `INTEGER`             | The recommended shielding.                                                          |
+| magic_level      | `INTEGER`             | The recommended magic level.                                                        |
 
 
 

@@ -37,6 +37,12 @@ def cli() -> None:
     is_flag=True,
 )
 @click.option(
+    "-p",
+    "--include-hunting-place-images",
+    help="Fetch and save the maps and pictures of hunting places. They are not saved by default.",
+    is_flag=True,
+)
+@click.option(
     "--log-parsing-errors",
     help=f"Write every parsing error to {PARSING_ERRORS_FILE}.",
     is_flag=True,
@@ -57,6 +63,7 @@ def generate(
     skip_deprecated: bool,
     include_deprecated_images: bool,
     include_walkthrough_images: bool,
+    include_hunting_place_images: bool,
     log_parsing_errors: bool,
     skip_categories: tuple[str, ...],
 ) -> None:
@@ -68,6 +75,7 @@ def generate(
             skip_deprecated=skip_deprecated,
             include_deprecated_images=include_deprecated_images,
             include_walkthrough_images=include_walkthrough_images,
+            include_hunting_place_images=include_hunting_place_images,
             skip_categories=skip_categories,
             parsing_errors_file=PARSING_ERRORS_FILE if log_parsing_errors else None,
         )

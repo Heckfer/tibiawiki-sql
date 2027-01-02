@@ -280,9 +280,62 @@ class HuntingPlaceTable(Table, table_name="hunting_place"):
     x = Column(Integer)
     y = Column(Integer)
     z = Column(Integer)
+    experience_rating = Column(Integer)
+    loot_rating = Column(Integer)
     version = Column(Text, index=True)
     status = Column(Text, default="active", nullable=False)
-    timestamp = Column(Timestamp, nullable=False)
+
+
+class HuntingPlaceRequirementTable(Table, table_name="hunting_place_requirement"):
+    """Table to store the recommended level and skills of every vocation in hunting places."""
+    hunting_place_id = Column(ForeignKey(Integer, "hunting_place", "article_id"), primary_key=True, index=True)
+    area_order = Column(Integer, primary_key=True)
+    area_name = Column(Text)
+    vocation = Column(Text, primary_key=True)
+    level = Column(Integer)
+    attack_skill = Column(Integer)
+    defense_skill = Column(Integer)
+    magic_level = Column(Integer)
+
+
+class HuntingPlaceLootTable(Table, table_name="hunting_place_loot"):
+    """Table to store the notable loot of hunting places."""
+    hunting_place_id = Column(ForeignKey(Integer, "hunting_place", "article_id"), primary_key=True, index=True)
+    item_id = Column(ForeignKey(Integer, "item", "article_id"), primary_key=True, index=True)
+
+    @classmethod
+    def get_list_by_hunting_place_id(
+        cls,
+        conn: Connection | Cursor,
+        hunting_place_id: int,
+    ) -> list[Row] | list[dict[str, Any]]:
+        """Get the notable loot of a specific hunting place, joining item titles.
+
+        Args:
+            conn: A connection to the database.
+            hunting_place_id: The article ID of the hunting place.
+
+        Returns:
+            The rows matching the criteria.
+        """
+        item = ItemTable.__table__
+        query = (
+            Query.from_(cls.__table__)
+            .select(
+                cls.__table__.hunting_place_id,
+                cls.__table__.item_id,
+                item.title.as_("item_title"),
+            )
+            .join(item).on(item.article_id == cls.__table__.item_id)
+        )
+        return cls.get_list_by_field(conn, "hunting_place_id", hunting_place_id, sort_by="item_id", base_query=query)
+
+
+class HuntingPlaceImageTable(Table, table_name="hunting_place_image"):
+    """Table to store the maps and pictures of hunting places."""
+    hunting_place_id = Column(ForeignKey(Integer, "hunting_place", "article_id"), primary_key=True, index=True)
+    sort_order = Column(Integer, primary_key=True)
+    image = Column(Blob, nullable=False)
 
 
 class HuntingPlaceCreatureTable(Table, table_name="hunting_place_creature"):

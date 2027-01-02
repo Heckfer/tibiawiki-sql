@@ -7,11 +7,14 @@ import json
 import os
 import sqlite3
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, TYPE_CHECKING
 
 import requests
 from colorama import Fore, Style
 from pypika import Parameter, SQLLiteQuery as Query, Table
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 OUTFIT_NAME_TEMPLATES = [
     "Outfit %s Male.gif",
@@ -133,8 +136,44 @@ def save_walkthrough_images(
     echo: Any,
 ) -> None:
     """Fetch and save the images used in quest walkthroughs."""
-    folder = "quest_walkthrough_file"
     rows = conn.execute("SELECT name, file_url FROM quest_walkthrough_file WHERE video_url IS NULL").fetchall()
+
+    def save_image(name: str, image: bytes) -> None:
+        conn.execute("UPDATE quest_walkthrough_file SET image = ? WHERE name = ?", (image, name))
+
+    save_files(
+        "quest_walkthrough_file",
+        rows,
+        "walkthrough",
+        save_image,
+        progress_bar=progress_bar,
+        timed=timed,
+        echo=echo,
+    )
+
+
+def save_files(
+    folder: str,
+    rows: list[tuple[str, str]],
+    description: str,
+    save_image: Callable[[str, bytes], None],
+    *,
+    progress_bar: Any,
+    timed: Any,
+    echo: Any,
+) -> None:
+    """Fetch images by their URL, using the ones in the cache if they have not changed.
+
+    Args:
+        folder: The name of the cache folder.
+        rows: The name and URL of every image.
+        description: What the images belong to, used in messages.
+        save_image: The function that receives the name and bytes of every image.
+        progress_bar: The function used to display progress.
+        timed: The context manager used to measure time.
+        echo: The function used to print messages.
+
+    """
     os.makedirs(f"images/{folder}", exist_ok=True)
     # File URLs contain the upload timestamp, so they identify the version of the image.
     cache_info: dict[str, str] = {}
@@ -147,7 +186,9 @@ def save_walkthrough_images(
     session = requests.Session()
     with (
         timed() as t,
-        progress_bar(rows, len(rows), "Fetching walkthrough images", item_show_func=lambda r: r[0] if r else "") as bar,
+        progress_bar(
+            rows, len(rows), f"Fetching {description} images", item_show_func=lambda r: r[0] if r else "",
+        ) as bar,
     ):
         for name, file_url in bar:
             image_bytes = None
@@ -166,15 +207,15 @@ def save_walkthrough_images(
             if image_bytes is None:
                 failed.append(name)
                 continue
-            conn.execute("UPDATE quest_walkthrough_file SET image = ? WHERE name = ?", (image_bytes, name))
+            save_image(name, image_bytes)
     with open(f"images/{folder}/cache_info.json", "w") as f:
         json.dump(cache_info, f)
     if consecutive_failures >= MAX_CONSECUTIVE_FAILURES:
         echo(f"{Fore.RED}\tStopped downloading after {consecutive_failures} failures in a row.{Style.RESET_ALL}")
     if failed:
-        echo(f"{Fore.RED}\tCould not fetch {len(failed):,} walkthrough images.{Style.RESET_ALL}")
+        echo(f"{Fore.RED}\tCould not fetch {len(failed):,} {description} images.{Style.RESET_ALL}")
     echo(
-        f"{Fore.GREEN}\tSaved walkthrough images in {t.elapsed:.2f} seconds."
+        f"{Fore.GREEN}\tSaved {description} images in {t.elapsed:.2f} seconds."
         f"\n\t{fetch_count:,} fetched, {cache_count:,} from cache.{Style.RESET_ALL}",
     )
 
