@@ -1,40 +1,52 @@
 import datetime
+import os
 import sqlite3
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
 from tibiawikisql import generation, schema
-from tibiawikisql.api import Article, WikiEntry
+from tibiawikisql.api import Article, Image, WikiEntry
 from tibiawikisql.models import HuntingPlace
+from tibiawikisql.tasks import images as image_tasks
 
 TIMESTAMP = datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00")
 CREATURES = {1: "Rat", 2: "Demon (Goblin)", 3: "Bonebeast"}
+ITEMS = {20: "Rope", 21: "Wolf Trophy"}
 HUNTING_PLACE_ID = 10
+MAP = Image(article_id=30, title="File:Cellar Map.png", timestamp=TIMESTAMP, file_url="https://map?cb=1")
 
 
-class TestHuntingPlaceCreatures(unittest.TestCase):
+class TestHuntingPlaces(unittest.TestCase):
     def setUp(self):
         self.conn = sqlite3.connect(":memory:")
         self.addCleanup(self.conn.close)
         schema.create_tables(self.conn)
         for article_id, title in CREATURES.items():
             schema.CreatureTable.insert(self.conn, article_id=article_id, title=title, timestamp=TIMESTAMP)
+        for article_id, title in ITEMS.items():
+            schema.ItemTable.insert(self.conn, article_id=article_id, title=title, timestamp=TIMESTAMP)
 
     def generate(self, content: str, redirects: dict[str, str]) -> tuple[Mock, str]:
         entry = WikiEntry(article_id=HUNTING_PLACE_ID, title="Cellar", timestamp=TIMESTAMP)
         article = Article(**entry.model_dump(exclude={"url"}), content=content)
         creatures_map = {title.lower(): article_id for article_id, title in CREATURES.items()}
-        data_store = {"hunting_places": [entry], "creatures_map": creatures_map}
-        enabled_categories = {"hunting_places", "creatures"}
+        items_map = {title.lower(): article_id for article_id, title in ITEMS.items()}
+        data_store = {"hunting_places": [entry], "creatures_map": creatures_map, "items_map": items_map}
+        enabled_categories = {"hunting_places", "creatures", "items"}
+        skipped_tasks = {"images", "hunting_place_images", "loot_statistics", "item_proficiency_perks"}
         wiki_client = Mock()
         wiki_client.get_articles.return_value = iter([article])
         wiki_client.get_redirects.return_value = redirects
+        wiki_client.get_images_info.side_effect = lambda names: [
+            MAP if name == MAP.file_name else None for name in names
+        ]
         with (
             patch.object(generation, "wiki_client", wiki_client),
             patch.object(generation.click, "echo") as echo,
         ):
             generation.parse_articles(self.conn, data_store, {"hunting_places"})
-            generation.run_post_tasks(self.conn, data_store, enabled_categories, {"images", "loot_statistics"})
+            generation.run_post_tasks(self.conn, data_store, enabled_categories, skipped_tasks)
         output = "\n".join(call.args[0] for call in echo.call_args_list)
         return wiki_client, output
 
@@ -79,6 +91,57 @@ class TestHuntingPlaceCreatures(unittest.TestCase):
             schema.HuntingPlaceCreatureTable.insert(
                 self.conn, hunting_place_id=HUNTING_PLACE_ID, creature_id=1, sort_order=5,
             )
+
+    def test_requirements_are_saved(self):
+        self.generate("{{Infobox Hunt|name=Cellar|lvlknights=20|skknights=40|lvlmages=13|defmages=Fire}}", {})
+
+        place = HuntingPlace.get_by_title(self.conn, "Cellar")
+        requirements = [(r.area_order, r.vocation, r.level, r.attack_skill, r.notes) for r in place.requirements]
+        self.assertCountEqual(
+            [(0, "knight", 20, 40, None), (0, "mage", 13, None, "Defense skill: Fire")],
+            requirements,
+        )
+
+    def test_loot_is_resolved(self):
+        _, output = self.generate(
+            "{{Infobox Hunt|name=Cellar|bestloot=Wolf_Trophy|bestloot2=Old Rope|bestloot3=rope|bestloot4=Nothing}}",
+            {"Old Rope": "Rope"},
+        )
+
+        place = HuntingPlace.get_by_title(self.conn, "Cellar")
+        loot = [(item.sort_order, item.item_id, item.item_title) for item in place.loot]
+        self.assertEqual([(0, 21, "Wolf Trophy"), (1, 20, "Rope")], loot)
+        self.assertIn("Could not find 1 items", output)
+        self.assertIn("Nothing", output)
+
+    def test_images_are_saved_without_downloading(self):
+        _, output = self.generate("{{Infobox Hunt|name=Cellar|map=Missing.png|map2=cellar_Map.png}}", {})
+
+        rows = self.conn.execute("SELECT sort_order, name, file_url, image FROM hunting_place_image").fetchall()
+        self.assertEqual([(0, "Cellar Map.png", "https://map?cb=1", None)], rows)
+        self.assertIn("Could not find 1 images", output)
+        self.assertIn("Missing.png", output)
+
+    def test_images_are_downloaded_once_and_shared(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(folder.name)
+        for hunting_place_id in (1, 2):
+            schema.HuntingPlaceImageTable.insert(
+                self.conn, hunting_place_id=hunting_place_id, sort_order=0, name="A.png", url="u", file_url="https://a",
+            )
+        session = Mock()
+        session.get.return_value.content = b"image"
+
+        with patch("tibiawikisql.tasks.images.requests.Session", return_value=session):
+            image_tasks.save_hunting_place_images(
+                self.conn, progress_bar=generation.progress_bar, timed=generation.timed, echo=Mock(),
+            )
+
+        session.get.assert_called_once_with("https://a")
+        images = self.conn.execute("SELECT image FROM hunting_place_image").fetchall()
+        self.assertEqual([(b"image",), (b"image",)], images)
 
     def test_category_requires_creatures(self):
         enabled, auto_skipped = generation.resolve_enabled_categories({"creatures"})

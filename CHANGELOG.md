@@ -8,8 +8,13 @@
   only their URLs are saved.
 - Added `aliases`, `quest_log_name`, `history`, `level_note`, `rewards_description`, `dangers_description` and
   `is_partially_premium` to quests.
-- Added `hunting_place` table, with the city, location and coordinates of hunting places.
+- Added `hunting_place` table, with the city, location, coordinates, and experience and loot ratings of hunting places.
 - Added `hunting_place_creature` table, with the creatures found in each hunting place.
+- Added `hunting_place_requirement` table, with the recommended level and skills of every vocation.
+- Added `hunting_place_loot` table, with the notable loot of hunting places.
+- Added `hunting_place_image` table, with the maps and pictures of hunting places.
+- Added `-p`/`--include-hunting-place-images` option to `generate`, to fetch the maps and pictures of hunting places. By
+  default, only their URLs are saved.
 - Fix `Quest.quest_log` being false when the article has the name of the quest log entry.
 
 ## 9.0.0 (2026-07-22)

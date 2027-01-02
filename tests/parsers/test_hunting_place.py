@@ -129,3 +129,77 @@ class TestHuntingPlaceParser(unittest.TestCase):
         place = parse("{{Infobox Hunt|name=A|image=Cave_Rat}}{{CreatureList|Rat|rat|Bat}}")
 
         self.assertEqual(["Cave Rat", "Rat", "Bat"], get_creature_names(place))
+
+    def test_requirements(self):
+        place = parse_resource("content_hunting_place.txt")
+
+        requirements = [
+            (r.area_order, r.area_name, r.vocation, r.level, r.attack_skill, r.defense_skill, r.magic_level, r.notes)
+            for r in place.requirements
+        ]
+        self.assertEqual(
+            [
+                (0, None, "knight", 20, 40, 40, None, None),
+                (0, None, "paladin", 20, 40, None, None, None),
+                (0, None, "mage", 13, None, None, None, None),
+            ],
+            requirements,
+        )
+
+    def test_requirements_of_other_areas(self):
+        place = parse(
+            "{{Infobox Hunt|name=A|lvlknights=20|lowerlevels={{Infobox Hunt Skills|areaname=For [[Demon]]s"
+            "|lvlknights=100|lvlmonks=90|skmonks=80|defmonks=30}}{{Infobox_Hunt Skills|areaname=Top|lvlmages=50}}}}",
+        )
+
+        requirements = [(r.area_order, r.area_name, r.vocation, r.level) for r in place.requirements]
+        self.assertEqual(
+            [
+                (0, None, "knight", 20),
+                (1, "For Demons", "knight", 100),
+                (1, "For Demons", "monk", 90),
+                (2, "Top", "mage", 50),
+            ],
+            requirements,
+        )
+        monk = place.requirements[2]
+        self.assertEqual((80, None, 30), (monk.attack_skill, monk.defense_skill, monk.magic_level))
+
+    def test_requirements_that_are_not_numbers(self):
+        place = parse(
+            "{{Infobox Hunt|name=A|lvlknights=60+|skknights=95 ([[Fire Damage|Fire]])|lvlpaladins=?|defpaladins=--"
+            "|lvlmages=70|defmages=Death}}",
+        )
+
+        knight, mage = place.requirements
+        self.assertEqual((60, 95), (knight.level, knight.attack_skill))
+        self.assertEqual("Level: 60+; Attack skill: 95 (Fire)", knight.notes)
+        self.assertEqual((70, None), (mage.level, mage.defense_skill))
+        self.assertEqual("Defense skill: Death", mage.notes)
+
+    def test_ratings(self):
+        cases = (
+            ("", "", None, None),
+            ("Unknown", "", None, None),
+            ("very good", "", 5, None),
+            ("", "2", 2, None),
+            ("Good", "4", 4, None),
+            ("Good", "2", 2, "Good"),
+            ("60k+", "4", 4, "60k+"),
+            ("Varies", "", None, "Varies"),
+            ("Bad", "Bad", 2, None),
+        )
+        for text, stars, rating, note in cases:
+            with self.subTest(text=text, stars=stars):
+                place = parse(f"{{{{Infobox Hunt|name=A|exp={text}|expstar={stars}|loot={text}|lootstar={stars}}}}}")
+
+                self.assertEqual((rating, note), (place.experience_rating, place.experience_note))
+                self.assertEqual((rating, note), (place.loot_rating, place.loot_note))
+
+    def test_loot_and_images(self):
+        place = parse(
+            "{{Infobox Hunt|name=A|bestloot=Wolf_Trophy|bestloot2=|bestloot3=Rope|map=Map_1.png|map2=map 2.gif}}",
+        )
+
+        self.assertEqual(["Wolf Trophy", "Rope"], [item.item_title for item in place.loot])
+        self.assertEqual(["Map 1.png", "Map 2.gif"], [image.name for image in place.images])

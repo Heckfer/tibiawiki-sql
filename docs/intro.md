@@ -39,6 +39,7 @@ It accepts the following parameters:
 - `-d`/ `--skip-deprecated` Option to skip deprecated articles when parsing.
 - `-I`/`--include-deprecated-images` Fetch and save images for deprecated articles even when they are skipped with `--skip-deprecated`.
 - `-w`/`--include-walkthrough-images` Fetch and save the images used in quest walkthroughs, which make the database considerably larger. By default, only their URLs are saved. Has no effect with `--skip-images`.
+- `-p`/`--include-hunting-place-images` Fetch and save the maps and pictures of hunting places. By default, only their URLs are saved. Has no effect with `--skip-images`.
 - `-c`/ `--skip-category` Option to skip one or more categories (repeatable), using internal category keys such as `achievements`, `items`, `creatures`, `houses`, or `charms`.
 
 If skipping a category would break a hard dependency for another category, the dependent category is skipped automatically and a warning is shown.

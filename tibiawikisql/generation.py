@@ -17,7 +17,7 @@ from tibiawikisql.errors import ArticleParsingError
 from tibiawikisql.models.npc import rashid_positions
 from tibiawikisql.parsers import BaseParser
 from tibiawikisql.schema import RashidPositionTable
-from tibiawikisql.tasks import hunting_place_creatures as hunting_place_tasks
+from tibiawikisql.tasks import hunting_places as hunting_place_tasks
 from tibiawikisql.tasks import images as image_tasks
 from tibiawikisql.tasks import item_offers as item_offer_tasks
 from tibiawikisql.tasks import item_proficiency_perks as proficiency_tasks
@@ -244,6 +244,34 @@ def _run_hunting_place_creatures(
     )
 
 
+def _run_hunting_place_loot(
+    conn: sqlite3.Connection,
+    data_store: dict[str, Any],
+    _enabled_categories: set[str],
+) -> None:
+    hunting_place_tasks.generate_hunting_place_loot(
+        conn,
+        data_store,
+        wiki_client=wiki_client,
+        timed=timed,
+        echo=click.echo,
+    )
+
+
+def _run_hunting_place_files(
+    conn: sqlite3.Connection,
+    data_store: dict[str, Any],
+    _enabled_categories: set[str],
+) -> None:
+    hunting_place_tasks.generate_hunting_place_files(
+        conn,
+        data_store,
+        wiki_client=wiki_client,
+        timed=timed,
+        echo=click.echo,
+    )
+
+
 def _run_images(conn: sqlite3.Connection, _data_store: dict[str, Any], enabled_categories: set[str]) -> None:
     image_tasks.fetch_images(
         conn,
@@ -267,6 +295,15 @@ def _run_quest_walkthrough_images(
         image_tasks.save_walkthrough_images(conn, progress_bar=progress_bar, timed=timed, echo=click.echo)
 
 
+def _run_hunting_place_images(
+    conn: sqlite3.Connection,
+    _data_store: dict[str, Any],
+    _enabled_categories: set[str],
+) -> None:
+    with conn:
+        image_tasks.save_hunting_place_images(conn, progress_bar=progress_bar, timed=timed, echo=click.echo)
+
+
 POST_TASKS = (
     PostTask("item_offers", _run_item_offers, dependencies=("items", "npcs")),
     PostTask("loot_statistics", _run_loot_statistics, dependencies=("items", "creatures")),
@@ -277,8 +314,15 @@ POST_TASKS = (
         _run_hunting_place_creatures,
         dependencies=("hunting_places", "creatures"),
     ),
+    PostTask("hunting_place_loot", _run_hunting_place_loot, dependencies=("hunting_places", "items")),
+    PostTask("hunting_place_files", _run_hunting_place_files, dependencies=("hunting_places",)),
     PostTask("images", _run_images),
     PostTask("quest_walkthrough_images", _run_quest_walkthrough_images, dependencies=("quests",)),
+    PostTask(
+        "hunting_place_images",
+        _run_hunting_place_images,
+        dependencies=("hunting_places",),
+    ),
 )
 
 PARSING_ERROR_SEPARATOR = "-" * 80
@@ -378,13 +422,20 @@ def warn_auto_skipped_categories(auto_skipped_categories: dict[str, set[str]]) -
         )
 
 
-def get_skipped_tasks(skip_images: bool, include_walkthrough_images: bool) -> set[str]:
+def get_skipped_tasks(
+    skip_images: bool,
+    include_walkthrough_images: bool,
+    include_hunting_place_images: bool,
+) -> set[str]:
     """Get the names of the post-processing tasks disabled by the image options."""
     if skip_images:
-        return {"images", "quest_walkthrough_images"}
+        return {"images", "quest_walkthrough_images", "hunting_place_images"}
+    skipped_tasks = set()
     if not include_walkthrough_images:
-        return {"quest_walkthrough_images"}
-    return set()
+        skipped_tasks.add("quest_walkthrough_images")
+    if not include_hunting_place_images:
+        skipped_tasks.add("hunting_place_images")
+    return skipped_tasks
 
 
 def run_post_tasks(
@@ -416,6 +467,7 @@ def generate(
     skip_categories: tuple[str, ...] = (),
     parsing_errors_file: str | None = None,
     include_walkthrough_images: bool = False,
+    include_hunting_place_images: bool = False,
 ) -> None:
     """Generate a complete TibiaWiki SQLite database."""
     normalized_skip_categories = {category.casefold() for category in skip_categories}
@@ -476,7 +528,8 @@ def generate(
     for position in rashid_positions:
         RashidPositionTable.insert(conn, **position.model_dump())
 
-    run_post_tasks(conn, data_store, enabled_categories, get_skipped_tasks(skip_images, include_walkthrough_images))
+    skipped_tasks = get_skipped_tasks(skip_images, include_walkthrough_images, include_hunting_place_images)
+    run_post_tasks(conn, data_store, enabled_categories, skipped_tasks)
 
     with conn:
         gen_time = datetime.datetime.now(tz=datetime.timezone.utc)
