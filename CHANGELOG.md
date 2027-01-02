@@ -14,7 +14,7 @@
 - Added `hunting_place_loot` table, with the notable loot of hunting places.
 - Added `hunting_place_image` table, with the maps and pictures of hunting places.
 - Added `-p`/`--include-hunting-place-images` option to `generate`, to fetch the maps and pictures of hunting places. By
-  default, only their URLs are saved.
+  default, they are not saved.
 - Fix `Quest.quest_log` being false when the article has the name of the quest log entry.
 
 ## 9.0.0 (2026-07-22)

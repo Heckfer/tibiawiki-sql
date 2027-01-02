@@ -7,8 +7,8 @@ from unittest.mock import Mock, patch
 
 from tibiawikisql import generation, schema
 from tibiawikisql.api import Article, Image, WikiEntry
-from tibiawikisql.models import HuntingPlace
-from tibiawikisql.tasks import images as image_tasks
+from tibiawikisql.models import HuntingPlace, HuntingPlaceImage
+from tibiawikisql.tasks import hunting_places as hunting_place_tasks
 
 TIMESTAMP = datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00")
 CREATURES = {1: "Rat", 2: "Demon (Goblin)", 3: "Bonebeast"}
@@ -38,9 +38,6 @@ class TestHuntingPlaces(unittest.TestCase):
         wiki_client = Mock()
         wiki_client.get_articles.return_value = iter([article])
         wiki_client.get_redirects.return_value = redirects
-        wiki_client.get_images_info.side_effect = lambda names: [
-            MAP if name == MAP.file_name else None for name in names
-        ]
         with (
             patch.object(generation, "wiki_client", wiki_client),
             patch.object(generation.click, "echo") as echo,
@@ -114,34 +111,56 @@ class TestHuntingPlaces(unittest.TestCase):
         self.assertIn("Could not find 1 items", output)
         self.assertIn("Nothing", output)
 
-    def test_images_are_saved_without_downloading(self):
-        _, output = self.generate("{{Infobox Hunt|name=Cellar|map=Missing.png|map2=cellar_Map.png}}", {})
+    def test_images_are_not_saved_by_default(self):
+        wiki_client, _ = self.generate("{{Infobox Hunt|name=Cellar|map=Cellar Map.png}}", {})
 
-        rows = self.conn.execute("SELECT sort_order, name, file_url, image FROM hunting_place_image").fetchall()
-        self.assertEqual([(0, "Cellar Map.png", "https://map?cb=1", None)], rows)
-        self.assertIn("Could not find 1 images", output)
-        self.assertIn("Missing.png", output)
+        wiki_client.get_images_info.assert_not_called()
+        self.assertEqual([], HuntingPlace.get_by_title(self.conn, "Cellar").images)
 
     def test_images_are_downloaded_once_and_shared(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.addCleanup(os.chdir, os.getcwd())
         os.chdir(folder.name)
-        for hunting_place_id in (1, 2):
-            schema.HuntingPlaceImageTable.insert(
-                self.conn, hunting_place_id=hunting_place_id, sort_order=0, name="A.png", url="u", file_url="https://a",
+        places = [
+            HuntingPlace(
+                article_id=place_id,
+                title=f"Cellar {place_id}",
+                timestamp=TIMESTAMP,
+                name="Cellar",
+                city=None,
+                location=None,
+                version=None,
+                status="active",
+                images=[
+                    HuntingPlaceImage(hunting_place_id=place_id, sort_order=0, name="Missing.png"),
+                    HuntingPlaceImage(hunting_place_id=place_id, sort_order=1, name=MAP.file_name),
+                ],
             )
+            for place_id in (1, 2)
+        ]
+        wiki_client = Mock()
+        wiki_client.get_images_info.return_value = iter([MAP, None])
         session = Mock()
         session.get.return_value.content = b"image"
+        echo = Mock()
 
         with patch("tibiawikisql.tasks.images.requests.Session", return_value=session):
-            image_tasks.save_hunting_place_images(
-                self.conn, progress_bar=generation.progress_bar, timed=generation.timed, echo=Mock(),
+            hunting_place_tasks.generate_hunting_place_images(
+                self.conn,
+                {"hunting_places_entries": places},
+                wiki_client=wiki_client,
+                progress_bar=generation.progress_bar,
+                timed=generation.timed,
+                echo=echo,
             )
 
-        session.get.assert_called_once_with("https://a")
-        images = self.conn.execute("SELECT image FROM hunting_place_image").fetchall()
-        self.assertEqual([(b"image",), (b"image",)], images)
+        session.get.assert_called_once_with("https://map?cb=1")
+        rows = self.conn.execute("SELECT hunting_place_id, sort_order, name, image FROM hunting_place_image").fetchall()
+        self.assertEqual([(1, 1, "Cellar Map.png", b"image"), (2, 1, "Cellar Map.png", b"image")], rows)
+        output = "\n".join(call.args[0] for call in echo.call_args_list)
+        self.assertIn("Could not find 1 images", output)
+        self.assertIn("Missing.png", output)
 
     def test_category_requires_creatures(self):
         enabled, auto_skipped = generation.resolve_enabled_categories({"creatures"})

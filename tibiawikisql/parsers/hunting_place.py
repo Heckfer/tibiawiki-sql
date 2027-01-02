@@ -99,20 +99,13 @@ def find_creature_names(content: str) -> list[str]:
     ]
 
 
-def parse_rating(text: str, stars: str) -> tuple[int | None, str | None]:
-    """Get a rating from 1 to 5, and the text of the article if it is not the same as the rating.
-
-    Like in the wiki, the stars have priority over the text.
-    """
-    text = clean_links(text)
+def parse_rating(text: str, stars: str) -> int | None:
+    """Get a rating from 1 to 5. Like in the wiki, the stars have priority over the text."""
     stars = stars.strip()
-    label = text.lower()
-    rating = RATINGS.index(label) + 1 if label in RATINGS else None
     if stars in ("1", "2", "3", "4", "5"):
-        rating = int(stars)
-    if label in UNKNOWN_VALUES or label == str(rating) or (rating and label == RATINGS[rating - 1]):
-        return rating, None
-    return rating, text
+        return int(stars)
+    label = clean_links(text).lower()
+    return RATINGS.index(label) + 1 if label in RATINGS else None
 
 
 def parse_requirements(template: Template, hunting_place_id: int, area_order: int) -> list[HuntingPlaceRequirement]:
@@ -198,12 +191,8 @@ class HuntingPlaceParser(BaseParser):
         position = find_position(raw_attributes.get("location", "")) or find_position(article.content)
         if position:
             row["x"], row["y"], row["z"] = position
-        row["experience_rating"], row["experience_note"] = parse_rating(
-            raw_attributes.get("exp", ""), raw_attributes.get("expstar", ""),
-        )
-        row["loot_rating"], row["loot_note"] = parse_rating(
-            raw_attributes.get("loot", ""), raw_attributes.get("lootstar", ""),
-        )
+        row["experience_rating"] = parse_rating(raw_attributes.get("exp", ""), raw_attributes.get("expstar", ""))
+        row["loot_rating"] = parse_rating(raw_attributes.get("loot", ""), raw_attributes.get("lootstar", ""))
         areas = [infobox, *find_templates(str(infobox), REQUIREMENTS_TEMPLATE, recursive=True)]
         row["requirements"] = [
             requirement

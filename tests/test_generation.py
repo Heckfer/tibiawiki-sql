@@ -309,7 +309,7 @@ class TestGenerationOrchestration(unittest.TestCase):
                 ):
                     generation_module.generate(conn, **flags)
                 self.assertIn("quest_walkthroughs", executed)
-                self.assertIn("hunting_place_files", executed)
+                self.assertIn("hunting_place_loot", executed)
                 self.assertEqual(expected, [name for name in executed if name.endswith("images")])
 
     def test_deprecated_titles_are_retained_for_images_only(self):

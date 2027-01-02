@@ -179,22 +179,22 @@ class TestHuntingPlaceParser(unittest.TestCase):
 
     def test_ratings(self):
         cases = (
-            ("", "", None, None),
-            ("Unknown", "", None, None),
-            ("very good", "", 5, None),
-            ("", "2", 2, None),
-            ("Good", "4", 4, None),
-            ("Good", "2", 2, "Good"),
-            ("60k+", "4", 4, "60k+"),
-            ("Varies", "", None, "Varies"),
-            ("Bad", "Bad", 2, None),
+            ("", "", None),
+            ("Unknown", "", None),
+            ("very good", "", 5),
+            ("", "2", 2),
+            ("Good", "4", 4),
+            ("Good", "2", 2),
+            ("60k+", "4", 4),
+            ("Varies", "", None),
+            ("Bad", "Bad", 2),
         )
-        for text, stars, rating, note in cases:
+        for text, stars, rating in cases:
             with self.subTest(text=text, stars=stars):
                 place = parse(f"{{{{Infobox Hunt|name=A|exp={text}|expstar={stars}|loot={text}|lootstar={stars}}}}}")
 
-                self.assertEqual((rating, note), (place.experience_rating, place.experience_note))
-                self.assertEqual((rating, note), (place.loot_rating, place.loot_note))
+                self.assertEqual(rating, place.experience_rating)
+                self.assertEqual(rating, place.loot_rating)
 
     def test_loot_and_images(self):
         place = parse(

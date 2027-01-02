@@ -1,11 +1,13 @@
 """Tasks for linking hunting places to their creatures, loot and images."""
 from __future__ import annotations
 
+from collections import defaultdict
 from typing import Any, TYPE_CHECKING
 
 from colorama import Fore, Style
 
 from tibiawikisql.schema import HuntingPlaceCreatureTable, HuntingPlaceImageTable, HuntingPlaceLootTable
+from tibiawikisql.tasks.images import save_files
 
 if TYPE_CHECKING:
     import sqlite3
@@ -107,31 +109,42 @@ def generate_hunting_place_loot(
     echo(f"{Fore.GREEN}\tSaved {saved:,} notable items of hunting places in {t.elapsed:.2f} seconds.{Style.RESET_ALL}")
 
 
-def generate_hunting_place_files(
+def generate_hunting_place_images(
     conn: sqlite3.Connection,
     data_store: dict[str, Any],
     *,
     wiki_client: Any,
+    progress_bar: Any,
     timed: Any,
     echo: Any,
 ) -> None:
-    """Save the location of the maps and pictures of every hunting place, without downloading them."""
+    """Fetch and save the maps and pictures of every hunting place."""
     hunting_places: list[HuntingPlace] = data_store["hunting_places_entries"]
-    names = {image.name for place in hunting_places for image in place.images}
-    saved = 0
-    with timed() as t, conn:
-        files = {file.file_name: file for file in wiki_client.get_images_info(sorted(names)) if file is not None}
-        for place in hunting_places:
-            found = [files[image.name] for image in place.images if image.name in files]
-            for sort_order, file in enumerate(found):
-                HuntingPlaceImageTable.insert(
-                    conn,
-                    hunting_place_id=place.article_id,
-                    sort_order=sort_order,
-                    name=file.file_name,
-                    url=file.url,
-                    file_url=file.file_url,
-                )
-            saved += len(found)
-    report_missing(names - files.keys(), "images", echo)
-    echo(f"{Fore.GREEN}\tSaved {saved:,} images of hunting places in {t.elapsed:.2f} seconds.{Style.RESET_ALL}")
+    images = defaultdict(list)
+    for place in hunting_places:
+        for image in place.images:
+            images[image.name].append(image)
+    files = [file for file in wiki_client.get_images_info(sorted(images)) if file is not None]
+    rows = [(file.file_name, file.file_url) for file in files]
+
+    def save_image(name: str, image_bytes: bytes) -> None:
+        for image in images[name]:
+            HuntingPlaceImageTable.insert(
+                conn,
+                hunting_place_id=image.hunting_place_id,
+                sort_order=image.sort_order,
+                name=name,
+                image=image_bytes,
+            )
+
+    with conn:
+        save_files(
+            "hunting_place_image",
+            rows,
+            "hunting place",
+            save_image,
+            progress_bar=progress_bar,
+            timed=timed,
+            echo=echo,
+        )
+    report_missing(images.keys() - {name for name, _ in rows}, "images", echo)

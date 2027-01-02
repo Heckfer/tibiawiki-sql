@@ -258,20 +258,6 @@ def _run_hunting_place_loot(
     )
 
 
-def _run_hunting_place_files(
-    conn: sqlite3.Connection,
-    data_store: dict[str, Any],
-    _enabled_categories: set[str],
-) -> None:
-    hunting_place_tasks.generate_hunting_place_files(
-        conn,
-        data_store,
-        wiki_client=wiki_client,
-        timed=timed,
-        echo=click.echo,
-    )
-
-
 def _run_images(conn: sqlite3.Connection, _data_store: dict[str, Any], enabled_categories: set[str]) -> None:
     image_tasks.fetch_images(
         conn,
@@ -297,11 +283,17 @@ def _run_quest_walkthrough_images(
 
 def _run_hunting_place_images(
     conn: sqlite3.Connection,
-    _data_store: dict[str, Any],
+    data_store: dict[str, Any],
     _enabled_categories: set[str],
 ) -> None:
-    with conn:
-        image_tasks.save_hunting_place_images(conn, progress_bar=progress_bar, timed=timed, echo=click.echo)
+    hunting_place_tasks.generate_hunting_place_images(
+        conn,
+        data_store,
+        wiki_client=wiki_client,
+        progress_bar=progress_bar,
+        timed=timed,
+        echo=click.echo,
+    )
 
 
 POST_TASKS = (
@@ -315,7 +307,6 @@ POST_TASKS = (
         dependencies=("hunting_places", "creatures"),
     ),
     PostTask("hunting_place_loot", _run_hunting_place_loot, dependencies=("hunting_places", "items")),
-    PostTask("hunting_place_files", _run_hunting_place_files, dependencies=("hunting_places",)),
     PostTask("images", _run_images),
     PostTask("quest_walkthrough_images", _run_quest_walkthrough_images, dependencies=("quests",)),
     PostTask(

@@ -7,11 +7,14 @@ import json
 import os
 import sqlite3
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, TYPE_CHECKING
 
 import requests
 from colorama import Fore, Style
 from pypika import Parameter, SQLLiteQuery as Query, Table
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 OUTFIT_NAME_TEMPLATES = [
     "Outfit %s Male.gif",
@@ -134,48 +137,43 @@ def save_walkthrough_images(
 ) -> None:
     """Fetch and save the images used in quest walkthroughs."""
     rows = conn.execute("SELECT name, file_url FROM quest_walkthrough_file WHERE video_url IS NULL").fetchall()
-    save_files(
-        conn, "quest_walkthrough_file", rows, "walkthrough", progress_bar=progress_bar, timed=timed, echo=echo,
-    )
 
+    def save_image(name: str, image: bytes) -> None:
+        conn.execute("UPDATE quest_walkthrough_file SET image = ? WHERE name = ?", (image, name))
 
-def save_hunting_place_images(
-    conn: sqlite3.Connection,
-    *,
-    progress_bar: Any,
-    timed: Any,
-    echo: Any,
-) -> None:
-    """Fetch and save the maps and pictures of hunting places."""
-    rows = conn.execute("SELECT DISTINCT name, file_url FROM hunting_place_image").fetchall()
     save_files(
-        conn, "hunting_place_image", rows, "hunting place", progress_bar=progress_bar, timed=timed, echo=echo,
+        "quest_walkthrough_file",
+        rows,
+        "walkthrough",
+        save_image,
+        progress_bar=progress_bar,
+        timed=timed,
+        echo=echo,
     )
 
 
 def save_files(
-    conn: sqlite3.Connection,
-    table: str,
+    folder: str,
     rows: list[tuple[str, str]],
     description: str,
+    save_image: Callable[[str, bytes], None],
     *,
     progress_bar: Any,
     timed: Any,
     echo: Any,
 ) -> None:
-    """Fetch images by their URL and save them in the rows of a table with their name.
+    """Fetch images by their URL, using the ones in the cache if they have not changed.
 
     Args:
-        conn: A connection to the database.
-        table: The table to update, also used as the name of the cache folder.
+        folder: The name of the cache folder.
         rows: The name and URL of every image.
         description: What the images belong to, used in messages.
+        save_image: The function that receives the name and bytes of every image.
         progress_bar: The function used to display progress.
         timed: The context manager used to measure time.
         echo: The function used to print messages.
 
     """
-    folder = table
     os.makedirs(f"images/{folder}", exist_ok=True)
     # File URLs contain the upload timestamp, so they identify the version of the image.
     cache_info: dict[str, str] = {}
@@ -209,7 +207,7 @@ def save_files(
             if image_bytes is None:
                 failed.append(name)
                 continue
-            conn.execute(f"UPDATE {table} SET image = ? WHERE name = ?", (image_bytes, name))  # noqa: S608
+            save_image(name, image_bytes)
     with open(f"images/{folder}/cache_info.json", "w") as f:
         json.dump(cache_info, f)
     if consecutive_failures >= MAX_CONSECUTIVE_FAILURES:

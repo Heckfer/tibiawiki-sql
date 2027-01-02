@@ -304,9 +304,7 @@ The generated database has the following tables.
 | y          | `INTEGER`             | The y coordinate of the hunting place.                                         |
 | z          | `INTEGER`             | The z coordinate of the hunting place.                                         |
 | experience_rating | `INTEGER`      | How good the experience is, from 1 (very bad) to 5 (very good).                |
-| experience_note | `TEXT`           | The article's description of the experience, if it differs from the rating.    |
 | loot_rating | `INTEGER`            | How good the loot is, from 1 (very bad) to 5 (very good).                      |
-| loot_note  | `TEXT`                | The article's description of the loot, if it differs from the rating.          |
 | version    | `TEXT`                | Client version where this hunting place was implemented.                       |
 | status     | `TEXT` / `NOT NULL`   | The status of the hunting place in game.                                       |
 | timestamp  | `TIMESTAMP`           | ISO 8601 timestamp of the article's last edit.                                 |
@@ -332,9 +330,9 @@ Every article has its own row, even when several of them share the same coordina
 | hunting_place_id | `INTEGER` / `PRIMARY` | Id of the hunting place the image belongs to.                      |
 | sort_order       | `INTEGER` / `PRIMARY` | The position in the list of images, starting at 0.                 |
 | name             | `TEXT` / `NOT NULL`   | The name of the file. Several hunting places can use the same one. |
-| url              | `TEXT` / `NOT NULL`   | The page of the file in TibiaWiki.                                 |
-| file_url         | `TEXT` / `NOT NULL`   | The URL of the image.                                              |
-| image            | `BLOB`                | The bytes of the image. Only set with `-p`/`--include-hunting-place-images`. |
+| image            | `BLOB` / `NOT NULL`   | The bytes of the image.                                            |
+
+Only filled with `-p`/`--include-hunting-place-images`.
 
 
 

@@ -281,9 +281,7 @@ class HuntingPlaceTable(Table, table_name="hunting_place"):
     y = Column(Integer)
     z = Column(Integer)
     experience_rating = Column(Integer)
-    experience_note = Column(Text)
     loot_rating = Column(Integer)
-    loot_note = Column(Text)
     version = Column(Text, index=True)
     status = Column(Text, default="active", nullable=False)
     timestamp = Column(Timestamp, nullable=False)
@@ -344,9 +342,7 @@ class HuntingPlaceImageTable(Table, table_name="hunting_place_image"):
     hunting_place_id = Column(ForeignKey(Integer, "hunting_place", "article_id"), primary_key=True, index=True)
     sort_order = Column(Integer, primary_key=True)
     name = Column(Text, nullable=False)
-    url = Column(Text, nullable=False)
-    file_url = Column(Text, nullable=False)
-    image = Column(Blob)
+    image = Column(Blob, nullable=False)
 
 
 class HuntingPlaceCreatureTable(Table, table_name="hunting_place_creature"):

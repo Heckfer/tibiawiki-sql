@@ -73,12 +73,8 @@ class HuntingPlaceImage(RowModel, table=HuntingPlaceImageTable):
     """The position of the image in the article, starting at 0."""
     name: str
     """The name of the file."""
-    url: str | None = None
-    """The URL to the page of the file, with its authors and license."""
-    file_url: str | None = None
-    """The URL to the image."""
     image: bytes | None = Field(None, exclude=True)
-    """The bytes of the image, if they were downloaded."""
+    """The bytes of the image. Unknown until it is downloaded."""
 
 
 class HuntingPlace(WikiEntry, WithStatus, WithVersion, RowModel, table=HuntingPlaceTable):
@@ -98,12 +94,8 @@ class HuntingPlace(WikiEntry, WithStatus, WithVersion, RowModel, table=HuntingPl
     """The Z coordinate of the hunting place."""
     experience_rating: int | None = None
     """How good the experience is, from 1 (very bad) to 5 (very good)."""
-    experience_note: str | None = None
-    """What the article says about the experience, if it is not the same as the rating."""
     loot_rating: int | None = None
     """How good the loot is, from 1 (very bad) to 5 (very good)."""
-    loot_note: str | None = None
-    """What the article says about the loot, if it is not the same as the rating."""
     requirements: list[HuntingPlaceRequirement] = Field(default_factory=list)
     """The recommended level and skills of every vocation."""
     creatures: list[HuntingPlaceCreature] = Field(default_factory=list)

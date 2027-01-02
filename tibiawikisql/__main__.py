@@ -39,7 +39,7 @@ def cli() -> None:
 @click.option(
     "-p",
     "--include-hunting-place-images",
-    help="Fetch and save the maps and pictures of hunting places. Only their URLs are saved by default.",
+    help="Fetch and save the maps and pictures of hunting places. They are not saved by default.",
     is_flag=True,
 )
 @click.option(
