@@ -1,0 +1,64 @@
+{{Infobox Hunt
+| name            = Ramoa
+| image           = Bonebeast
+| implemented     = 7.8
+| city            = Liberty Bay
+| location        = North-west of [[Goroma]], {{Mapper Coords|124.187|127.55|7|3|text=here}}.
+| vocation        = All vocations.
+| lvlknights      = 70
+| lvlpaladins     = 60
+| lvlmages        = 60
+| skknights       = 70
+| skpaladins      = 70
+| skmages         = 
+| defknights      = 70
+| defpaladins     = 
+| defmages        =
+| exp             = Good
+| loot            = Good
+| bestloot        = Bonebeast Trophy
+| bestloot2       = Knight Legs
+| bestloot3       = Knight Armor
+| bestloot4       = Spider Silk
+| bestloot5       = Leviathan's Amulet
+| map             = Ramoa.jpg
+| mapwidth        = 250px
+| map2            = Ramoa Map.png
+}}
+'''Ramoa''' is the island located in the north-west of [[Goroma]]. Ramoa is the second largest island of the [[Forbidden Islands]]. The island is covered with dry bush and dead trees and is coated from head to toe with [[Undead]]. There are too many [[bonebeast]]s to count and a single [[giant spider]] near the center. Great caution is suggested. One wrong move and you could be trapped by a dozen undead. Ramoa is the first island you reach through the teleportation chain using the [[Teleportation Hub]]. The [[Teleportation Hub]] is to the north-east from the hole you come up.
+
+The [[Giant Spider]] spawns just a little bit south of the teleportation hub staircase; the [[Water Elemental]]s spawn further south-west, and can be avoided relatively easily.
+
+Paladins and mages get a really high profit when hunting here, especially if you bring an obsidian knife to skin the bonebeasts. This is not a really good place for knights because every creature in this island has a high melee.
+
+Ramoa is accessed through [[The Shattered Isles Quest]], through the [[Goroma]] volcano, and leads to [[Talahu]] through an underground passage. To get to Ramoa, you must have at least given [[Chondur]] the [[Spellbook of Dragha]], found on [[Goroma]].
+
+{{clear}}
+
+{{CreatureList|type=List/Sorted|caption=Ramoa Creatures
+ |Cobra
+ |Scorpion
+ |Ghost
+ |Crypt_Shambler <!--Appears while digging-->
+ |Demon Skeleton
+ |Water Elemental
+ |Bonebeast
+ |Giant Spider
+}}
+
+See also:<br>[[Loot/Ramoa]]
+
+== Lich Hell ==
+Ramoa is also the home to [[Lich Hell]].
+[[File:Lich_Hell.png| right|]]
+{{clear}}
+
+{{CreatureList|type=List/Sorted|caption=Lich hell Creatures
+ |Mummy
+ |Demon Skeleton
+ |Vampire
+ |Priestess
+ |Bonebeast
+ |Necromancer
+ |Lich
+}}

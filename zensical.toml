@@ -30,6 +30,7 @@ nav = [
       { Charm = "api/models/charm.md" },
       { Creature = "api/models/creature.md" },
       { House = "api/models/house.md" },
+      { "Hunting Place" = "api/models/hunting_place.md" },
       { Imbuement = "api/models/imbuement.md" },
       { Item = "api/models/item.md" },
       { Mount = "api/models/mount.md" },

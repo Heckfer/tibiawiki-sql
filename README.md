@@ -73,6 +73,7 @@ the project's root directory as normal.
 * Creatures
 * Creature drop statistics
 * Houses
+* Hunting places
 * Imbuements
 * Items
 * Mounts

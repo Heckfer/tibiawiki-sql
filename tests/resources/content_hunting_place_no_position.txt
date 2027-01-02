@@ -1,0 +1,1 @@
+{{Infobox_Hunt|name = Pits of Inferno Levers|image = Destroyer|city = Venore|location = [[Pits of Inferno]], behind Hall of the Four Ways.|vocation = All vocations|exp = Good|expstar = 4|loot = Very Good|lootstar = 5}}

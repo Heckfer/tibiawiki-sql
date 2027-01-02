@@ -22,6 +22,8 @@ The generated database has the following tables.
 | `database_info`         | Contains information about the database itself.                                     |
 | `game_update`           | Contains information about game updates.                                            |
 | `house`                 | Contains all houses and guildhalls.                                                 |
+| `hunting_place`         | Contains information for all hunting places.                                        |
+| `hunting_place_creature` | Contains the creatures found in hunting places.                                    |
 | `imbuement`             | Contains information for all imbuements.                                            |
 | `imbuement_material`    | Contains the item materials for imbuements.                                         |
 | `item`                  | Contains information for all items.                                                 |
@@ -283,6 +285,36 @@ The generated database has the following tables.
 | version      | `TEXT`                | The client version this was implemented in.     |
 | status       | `TEXT`                | The status of the house in game.                |
 | timestamp    | `TIMESTAMP`           | ISO 8601 timestamp of the article's last edit.  |
+
+
+
+### hunting_place
+
+|   Column   |         Type          |                                  Description                                   |
+| ---------- | --------------------- | ------------------------------------------------------------------------------ |
+| article_id | `INTEGER` / `PRIMARY` | The id of the article containing this hunting place.                           |
+| title      | `TEXT` / `NOT NULL`   | The title of the article containing the hunting place.                         |
+| name       | `TEXT`                | The name of the hunting place.                                                 |
+| city       | `TEXT`                | The city closest to the hunting place.                                         |
+| location   | `TEXT`                | A description of where the hunting place is.                                   |
+| x          | `INTEGER`             | The x coordinate of the hunting place. Either all coordinates are set or none. |
+| y          | `INTEGER`             | The y coordinate of the hunting place.                                         |
+| z          | `INTEGER`             | The z coordinate of the hunting place.                                         |
+| version    | `TEXT`                | Client version where this hunting place was implemented.                       |
+| status     | `TEXT` / `NOT NULL`   | The status of the hunting place in game.                                       |
+| timestamp  | `TIMESTAMP`           | ISO 8601 timestamp of the article's last edit.                                 |
+
+Every article has its own row, even when several of them share the same coordinates.
+
+
+
+### hunting_place_creature
+
+|      Column      |         Type          |                                Description                                 |
+| ---------------- | --------------------- | -------------------------------------------------------------------------- |
+| hunting_place_id | `INTEGER` / `PRIMARY` | Id of the hunting place the creature is found in.                          |
+| creature_id      | `INTEGER` / `PRIMARY` | Id of the creature found in the hunting place.                             |
+| sort_order       | `INTEGER` / `NOT NULL` | The position in the list of creatures, starting at 0. The first creature is the one that represents the hunting place, if it has one. |
 
 
 

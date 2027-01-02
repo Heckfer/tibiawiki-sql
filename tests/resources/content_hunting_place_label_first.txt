@@ -1,0 +1,47 @@
+{{Infobox Hunt
+| name            = Asura Citadel
+| image           = Winged Jaracal
+| implemented     = 15.30.a30dad
+| city            = Marapur
+| location        = Under Emerald Gardens, {{Mapper Coords|text=here|132.101|127.202|8|2|1|0.50.5}}.
+| vocation        = All
+| lvlknights      =
+| lvlpaladins     =
+| lvlmages        =
+| skknights       =
+| skpaladins      =
+| skmages         =
+| defknights      =
+| defpaladins     =
+| defmages        =
+| loot            =
+| lootstar        =
+| exp             =
+| expstar         =
+| bestloot        =
+| bestloot2       =
+| bestloot3       =
+| bestloot4       =
+| bestloot5       =
+| map             =
+| map2            =
+| map3            =
+| map4            =
+}}
+
+It is one of the areas of the [[Shards of a Broken Moon Quest]]. 
+
+=== Ground Floor ===
+{{CreatureList|type=List/Sorted
+| True Midnight Asura
+| True Frost Flower Asura
+| Winged Jaracal
+}}
+
+=== Floor -1 ===
+{{CreatureList|type=List/Sorted
+| True Midnight Asura
+| True Frost Flower Asura
+| Silverfrost Sentinel
+| Iceplume Strider
+}}

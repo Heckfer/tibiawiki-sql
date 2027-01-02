@@ -17,6 +17,7 @@ from tibiawikisql.errors import ArticleParsingError
 from tibiawikisql.models.npc import rashid_positions
 from tibiawikisql.parsers import BaseParser
 from tibiawikisql.schema import RashidPositionTable
+from tibiawikisql.tasks import hunting_place_creatures as hunting_place_tasks
 from tibiawikisql.tasks import images as image_tasks
 from tibiawikisql.tasks import item_offers as item_offer_tasks
 from tibiawikisql.tasks import item_proficiency_perks as proficiency_tasks
@@ -54,6 +55,7 @@ class Category:
         include_deprecated: bool = False,
         generate_map: bool = False,
         depends_on: tuple[str, ...] = (),
+        keep_entries: bool = False,
     ) -> None:
         """Create a new instance of the class.
 
@@ -65,6 +67,7 @@ class Category:
             include_deprecated: Whether to always include deprecated articles from this category.
             generate_map: Whether to generate a mapping of article names to their article instance for later processing.
             depends_on: Category keys required to safely process this category.
+            keep_entries: Whether to keep the parsed entries for later processing.
 
         """
         self.name = name
@@ -74,6 +77,7 @@ class Category:
         self.include_deprecated = include_deprecated
         self.generate_map = generate_map
         self.depends_on = depends_on
+        self.keep_entries = keep_entries
 
 
 CATEGORIES = {
@@ -92,6 +96,13 @@ CATEGORIES = {
     "worlds": Category("Game Worlds", parsers.WorldParser, no_images=True, include_deprecated=True),
     "mounts": Category("Mounts", parsers.MountParser),
     "updates": Category("Updates", parsers.UpdateParser, no_images=True),
+    "hunting_places": Category(
+        "Hunting Places",
+        parsers.HuntingPlaceParser,
+        no_images=True,
+        depends_on=("creatures",),
+        keep_entries=True,
+    ),
 }
 """The categories to fetch and generate objects for."""
 
@@ -219,6 +230,20 @@ def _run_quest_walkthroughs(
     )
 
 
+def _run_hunting_place_creatures(
+    conn: sqlite3.Connection,
+    data_store: dict[str, Any],
+    _enabled_categories: set[str],
+) -> None:
+    hunting_place_tasks.generate_hunting_place_creatures(
+        conn,
+        data_store,
+        wiki_client=wiki_client,
+        timed=timed,
+        echo=click.echo,
+    )
+
+
 def _run_images(conn: sqlite3.Connection, _data_store: dict[str, Any], enabled_categories: set[str]) -> None:
     image_tasks.fetch_images(
         conn,
@@ -247,6 +272,11 @@ POST_TASKS = (
     PostTask("loot_statistics", _run_loot_statistics, dependencies=("items", "creatures")),
     PostTask("item_proficiency_perks", _run_item_proficiency_perks, dependencies=("items",)),
     PostTask("quest_walkthroughs", _run_quest_walkthroughs, dependencies=("quests",)),
+    PostTask(
+        "hunting_place_creatures",
+        _run_hunting_place_creatures,
+        dependencies=("hunting_places", "creatures"),
+    ),
     PostTask("images", _run_images),
     PostTask("quest_walkthrough_images", _run_quest_walkthrough_images, dependencies=("quests",)),
 )
@@ -288,6 +318,8 @@ def parse_articles(
         parser = category.parser
         if category.generate_map:
             data_store[f"{key}_map"] = {}
+        if category.keep_entries:
+            data_store[f"{key}_entries"] = []
         unparsed = []
         generator = wiki_client.get_articles(titles)
         with (
@@ -301,6 +333,8 @@ def parse_articles(
                     entry.insert(conn)
                     if category.generate_map:
                         data_store[f"{key}_map"][entry.title.lower()] = entry.article_id
+                    if category.keep_entries:
+                        data_store[f"{key}_entries"].append(entry)
                 except ArticleParsingError as e:
                     unparsed.append(article.title)
                     parsing_errors_count += 1
