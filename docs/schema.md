@@ -654,7 +654,7 @@ Every block has a `type` that defines its other attributes:
 | url       | `TEXT` / `NOT NULL`   | The page of the file in TibiaWiki.                                     |
 | file_url  | `TEXT` / `NOT NULL`   | The URL of the image, or of the preview if it is a video.              |
 | video_url | `TEXT`                | The URL of the video, if the file is one.                              |
-| image     | `BLOB`                | The image's bytes. Empty for videos and when images are skipped.       |
+| image     | `BLOB`                | The image's bytes. Empty for videos and if not fetched (the default).   |
 
 
 

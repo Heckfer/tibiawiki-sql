@@ -282,6 +282,31 @@ class TestGenerationOrchestration(unittest.TestCase):
         messages = " ".join(call.args[0] for call in mock_echo.call_args_list if call.args)
         self.assertIn("Skipping task 'needs_items'", messages)
 
+    def test_image_flags_select_image_tasks(self):
+        cases = (
+            ({}, ["images"]),
+            ({"include_walkthrough_images": True}, ["images", "quest_walkthrough_images"]),
+            ({"skip_images": True}, []),
+            ({"skip_images": True, "include_walkthrough_images": True}, []),
+        )
+        for flags, expected in cases:
+            with self.subTest(flags=flags), sqlite3.connect(":memory:") as conn:
+                executed = []
+                post_tasks = tuple(
+                    generation_module.PostTask(
+                        task.name, lambda *_, name=task.name, log=executed: log.append(name), task.dependencies,
+                    )
+                    for task in generation_module.POST_TASKS
+                )
+                with (
+                    patch("tibiawikisql.generation.fetch_category_entries", return_value=[]),
+                    patch.object(generation_module.wiki_client, "get_articles", return_value=[]),
+                    patch("tibiawikisql.generation.POST_TASKS", post_tasks),
+                ):
+                    generation_module.generate(conn, **flags)
+                self.assertIn("quest_walkthroughs", executed)
+                self.assertEqual(expected, [name for name in executed if name.endswith("images")])
+
     def test_deprecated_titles_are_retained_for_images_only(self):
         timestamp = datetime.datetime.fromisoformat("2024-01-01T00:00:00+00:00")
         active = WikiEntry(article_id=1, title="Amber Axe", timestamp=timestamp)
@@ -401,3 +426,13 @@ class TestGenerateCommand(unittest.TestCase):
 
         self.assertEqual(0, result.exit_code, result.output)
         self.assertTrue(mock_generate.call_args.kwargs["include_deprecated_images"])
+
+    def test_include_walkthrough_images_option_is_passed_to_generate(self):
+        with patch("tibiawikisql.__main__.generation.generate") as mock_generate:
+            for option in ("-w", "--include-walkthrough-images"):
+                with self.subTest(option=option):
+                    result = self.runner.invoke(cli_module.cli, ["generate", "--db-name", ":memory:", option])
+
+                    self.assertEqual(0, result.exit_code, result.output)
+                    self.assertTrue(mock_generate.call_args.kwargs["include_walkthrough_images"])
+                    self.assertFalse(mock_generate.call_args.kwargs["skip_images"])

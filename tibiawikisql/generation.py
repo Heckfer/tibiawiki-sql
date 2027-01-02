@@ -233,12 +233,22 @@ def _run_images(conn: sqlite3.Connection, _data_store: dict[str, Any], enabled_c
     )
 
 
+def _run_quest_walkthrough_images(
+    conn: sqlite3.Connection,
+    _data_store: dict[str, Any],
+    _enabled_categories: set[str],
+) -> None:
+    with conn:
+        image_tasks.save_walkthrough_images(conn, progress_bar=progress_bar, timed=timed, echo=click.echo)
+
+
 POST_TASKS = (
     PostTask("item_offers", _run_item_offers, dependencies=("items", "npcs")),
     PostTask("loot_statistics", _run_loot_statistics, dependencies=("items", "creatures")),
     PostTask("item_proficiency_perks", _run_item_proficiency_perks, dependencies=("items",)),
     PostTask("quest_walkthroughs", _run_quest_walkthroughs, dependencies=("quests",)),
     PostTask("images", _run_images),
+    PostTask("quest_walkthrough_images", _run_quest_walkthrough_images, dependencies=("quests",)),
 )
 
 PARSING_ERROR_SEPARATOR = "-" * 80
@@ -334,15 +344,24 @@ def warn_auto_skipped_categories(auto_skipped_categories: dict[str, set[str]]) -
         )
 
 
+def get_skipped_tasks(skip_images: bool, include_walkthrough_images: bool) -> set[str]:
+    """Get the names of the post-processing tasks disabled by the image options."""
+    if skip_images:
+        return {"images", "quest_walkthrough_images"}
+    if not include_walkthrough_images:
+        return {"quest_walkthrough_images"}
+    return set()
+
+
 def run_post_tasks(
     conn: sqlite3.Connection,
     data_store: dict[str, Any],
     enabled_categories: set[str],
-    skip_images: bool,
+    skip_tasks: set[str],
 ) -> None:
-    """Run post-processing tasks honoring dependency constraints."""
+    """Run post-processing tasks honoring skipped tasks and dependency constraints."""
     for post_task in POST_TASKS:
-        if post_task.name == "images" and skip_images:
+        if post_task.name in skip_tasks:
             continue
         missing_dependencies = [dep for dep in post_task.dependencies if dep not in enabled_categories]
         if missing_dependencies:
@@ -362,6 +381,7 @@ def generate(
     include_deprecated_images: bool = False,
     skip_categories: tuple[str, ...] = (),
     parsing_errors_file: str | None = None,
+    include_walkthrough_images: bool = False,
 ) -> None:
     """Generate a complete TibiaWiki SQLite database."""
     normalized_skip_categories = {category.casefold() for category in skip_categories}
@@ -422,7 +442,7 @@ def generate(
     for position in rashid_positions:
         RashidPositionTable.insert(conn, **position.model_dump())
 
-    run_post_tasks(conn, data_store, enabled_categories, skip_images)
+    run_post_tasks(conn, data_store, enabled_categories, get_skipped_tasks(skip_images, include_walkthrough_images))
 
     with conn:
         gen_time = datetime.datetime.now(tz=datetime.timezone.utc)

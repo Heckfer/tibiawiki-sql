@@ -354,6 +354,4 @@ def fetch_images(
                 timed=timed,
                 echo=echo,
             )
-        if "quests" in enabled_categories:
-            save_walkthrough_images(conn, progress_bar=progress_bar, timed=timed, echo=echo)
         save_maps(conn)
