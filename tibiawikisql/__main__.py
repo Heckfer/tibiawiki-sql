@@ -31,6 +31,12 @@ def cli() -> None:
     is_flag=True,
 )
 @click.option(
+    "-w",
+    "--include-walkthrough-images",
+    help="Fetch and save the images used in quest walkthroughs. Only their URLs are saved by default.",
+    is_flag=True,
+)
+@click.option(
     "--log-parsing-errors",
     help=f"Write every parsing error to {PARSING_ERRORS_FILE}.",
     is_flag=True,
@@ -50,6 +56,7 @@ def generate(
     db_name: str,
     skip_deprecated: bool,
     include_deprecated_images: bool,
+    include_walkthrough_images: bool,
     log_parsing_errors: bool,
     skip_categories: tuple[str, ...],
 ) -> None:
@@ -60,6 +67,7 @@ def generate(
             skip_images=skip_images,
             skip_deprecated=skip_deprecated,
             include_deprecated_images=include_deprecated_images,
+            include_walkthrough_images=include_walkthrough_images,
             skip_categories=skip_categories,
             parsing_errors_file=PARSING_ERRORS_FILE if log_parsing_errors else None,
         )
