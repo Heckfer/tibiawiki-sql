@@ -1,0 +1,46 @@
+{{Infobox Hunt
+| name            = Minotaur Hell
+| image           = Minotaur
+| city            = Rookgaard
+| location        = North of Rookgaard
+| implemented     = 5.2
+| vocation        = No Vocations
+| lvlknights      = 6
+| lvlpaladins     = 6
+| lvlmages        = 6
+| skknights       = 
+| skpaladins      = 
+| skmages         = 
+| defknights      =
+| defpaladins     = 
+| defmages        = 
+| lowerlevels     = 
+| exp             = Very Bad
+| expstar         = 1
+| loot            = Very Bad
+| lootstar        = 1
+| bestloot        = Mace
+| bestloot2       = Plate Shield
+| bestloot3       = Chain Armor
+| bestloot4       = Minotaur Leather
+| bestloot5       = Bronze Amulet
+| map             = Minotaur Hell.png
+| map2            = Mino Hell.jpg
+| map3            = Route_Mino_hell.jpg
+}}
+'''Minotaur Hell''' is a cave that lies north of [[Rookgaard]]. It can be accessed through the main Rookgaard cave, {{Mapper Coords|125.94|125.137|7|4|text=here}}. You will meet [[Snakes]], [[Wolf|Wolves]], [[Trolls]], [[Orc]]s and [[Minotaur]]s on the way to Minotaur Hell. It is a dangerous place to hunt alone, therefor it is recommended to bring a team. But if hunting alone, a good idea to take a box and let only one or two attack at a time. There is a [[Minotaur Mage]] visible in a room to the west, although it is unreachable. There is a [[Mystic Portal (Book)|book]] regarding his presence there.
+
+Since the [[Updates/7.9|Christmas Update 2006]] a boss creature, [[Apprentice Sheng]] has a chance of spawning.
+{{FixSpoiler|
+The [[Minotaur Hell Quest]] is located here.
+}}
+
+{{clear}}
+== Creatures ==
+{{CreatureList|type=List/Sorted
+ |Wolf
+ |Orc
+ |Minotaur
+ |Apprentice Sheng
+ |Minotaur Mage
+}}

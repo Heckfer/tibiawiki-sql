@@ -1,0 +1,68 @@
+<onlyinclude>{{Infobox Hunt
+| name            = The Cave
+| image           = Pirate Marauder
+| implemented     = 8.50
+| city            = Carlin
+| location        = East of [[Northport]] ({{Mapper Coords|127.22|123.141|7|3|text=here}}).
+| vocation        = All vocations.
+| lvlknights      = 35
+| lvlpaladins     = 30
+| lvlmages        = 28
+| skknights       = 65
+| skpaladins      = 65
+| skmages         = 
+| defknights      = 60
+| defpaladins     = 
+| defmages        =
+| exp             = 
+| loot            = 
+| bestloot        = Red Robe
+| bestloot2       = Spike Sword
+| bestloot3       = Pirate Shirt
+| bestloot4       = Plate Armor
+| bestloot5       = Life Ring
+| map             = 
+| mapwidth        = 
+}}</onlyinclude>
+__TOC__
+This cave is called 'The Cave' by [[Mortimer]].<br />
+
+{{FixSpoiler|
+He mentions it during [[The Isle of Evil Quest]], there is a box with a [[Nautical Map]] in this cave, also part of this quest. This is what [[Mortimer]] says about this cave:<br />
+{{NPC_Quote|NPC=Mortimer|msg=They referred to it as 'the cave' and said the entrance is hidden. They also mentioned sand and two mossy stones. I hope that helps. I wish you luck.}}}}
+
+You can only enter this cave after starting mission 5 of [[The Isle of Evil Quest]] and thus being premium. A [[Magic Forcefield]] prevents formerly premium players to enter.
+{{Clear}}
+{{NPCList|type=List/Sorted|caption=The Cave NPCs (1 NPC)
+ |A Bearded Woman
+}}
+
+{{CreatureList|type=List/Sorted|caption=Creatures
+ |Smuggler
+ |Bandit
+ |Pirate Marauder
+ |Pirate Cutthroat
+ |Pirate Buccaneer
+ |Ghoul
+ |Pirate Skeleton
+ |Pirate Ghost
+}}
+
+There are:
+*26 [[Smuggler]]s
+*25 [[Bandit]]s
+*22 [[Pirate Marauder]]s
+*6 [[Pirate Cutthroat]]s
+*3 [[Pirate Buccaneer]]s
+*14 [[Ghoul]]s
+*9 [[Pirate Skeleton]]s
+*1 [[Pirate Ghost]]
+
+== Maps ==
+<gallery mode="nolines">
+File:The Cave -1.png
+File:The Cave -2.png
+File:The Cave -3.png
+File:The Cave -4.png
+File:The Cave -5.png
+</gallery>

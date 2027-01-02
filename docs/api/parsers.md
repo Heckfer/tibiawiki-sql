@@ -16,6 +16,9 @@
 ::: tibiawikisql.parsers.house
 
 
+::: tibiawikisql.parsers.hunting_place
+
+
 ::: tibiawikisql.parsers.imbuement
 
 

@@ -1,0 +1,168 @@
+{{Infobox Hunt
+| name            = Ghostlands
+| image           = Ghoul
+| city            = Carlin
+| location        = West of Carlin, {{Mapper Coords|125.202|124.78|7|3|text=here}}.
+| vocation        = All vocations.
+| lvlknights      = 20
+| lvlpaladins     = 20
+| lvlmages        = 13
+| skknights       = 40
+| skpaladins      = 40
+| skmages         = 
+| defknights      = 40
+| defpaladins     = 
+| defmages        =
+| loot            = Average
+| lootstar        = 3
+| exp             = Average
+| expstar         = 3
+| bestloot        = Knight Legs
+| bestloot2       = Knight Armor
+| bestloot3       = Spider Silk
+| bestloot4       = Guardian Shield
+| bestloot5       = Terra Rod
+| map             = Ghostlands Map.jpg
+| implemented     = 6.2
+}}
+__TOC__
+The '''Ghostlands''' was already cursed for ages even during the founding days of [[Carlin]]. Unease befell those who wandered there and the area was avoided whenever possible.
+<br>After the female reign of [[Carlin]] was established, the independent city tried to expand its influence and settlers were sent there to claim the nearby area. Soon they where troubled by nightmares and bad omens. People hallucinated and became agressive if not even outright mad. Serial killings, berserk rages and strange but lethal accidents became commonplace until the people moved back to the city.
+<br>The [[Queen Eloise|Queen]] was displeased but their citizens would not try again. So the [[Queen Eloise|Queen]] sent the [[druid]]s to cleanse the area. As they returned weary and wounded with three of them missing, they explained that the area was cursed, haunted and lost to humanity. The [[Queen Eloise|Queen]] argued but the [[druid]]s where adamant in their opinion. 
+The conclave of [[druid]]s decided to seal the area with magic wards and magically erected a hedge which they empowered with [[magic]]. The [[Queen Eloise|Queen]] was not happy but did not intervene to stop them.
+<br>Since then the area is known as the Ghostlands (and several other nicknames suggesting the same). Despite it's name there are only [[ghost]]s located deep below the surface there.
+<br>Some information about this try of colonisation can be obtained from [[Dalbrect]].
+<br>[[Ghostlands Graveyard|Half-destroyed graveyard]] is located deep below surface.
+{{clear}}
+<!-- Do not add NPCs here, instead, click on the header of the npc section and add them to that list. They will automatically show up here (after browser refresh). -->
+{{:Ghostlands NPCs}}
+
+==Ghostlands Creatures==
+===Ghostlands surface===
+{{CreatureList|type=List/Sorted
+ |Rat
+ |Cave Rat
+ |Bat
+ |Poison Spider
+ |Skeleton Warrior
+ |Slime
+}}
+
+===Entrance cave to Ghostlands===
+Located {{Mapper Coords|125.222|124.23|7|3|text=here}}
+{{CreatureList|type=List/Sorted
+ |Rabbit
+}}
+
+==Main Caves Creatures==
+Note: These might not be 100% correct regarding minor creatures such as bats and rats (they can be found on more levels). Regarding more difficult creatures like Demon Skeletons, it is correct.
+
+===First Hole===
+====Floor one====
+Located {{Mapper Coords|125.190|124.38|7|3|text=here}}
+{{CreatureList|type=List/Sorted
+ |Cave Rat
+ |Skeleton
+}}
+[[File:Ghostlands First Hole Floor 1.png]]
+
+====Floor two====
+{{CreatureList|type=List/Sorted
+ |Scorpion
+ |Ghoul
+}}
+[[File:Ghostlands First Hole Floor 2.png]]
+
+====Floor three====
+{{CreatureList|type=List/Sorted
+ |Ghoul
+ |Demon Skeleton
+}}
+[[File:Ghostlands First Hole Floor 3.png]]
+
+===Second Hole===
+Located {{Mapper Coords|125.190|124.95|7|3|text=here}}
+
+====Floor one====
+{{CreatureList|type=List/Sorted
+ |Poison Spider
+ |Skeleton
+ |Ghoul
+}}
+[[File:Ghostlands Second Hole Floor 1.png]]
+
+====Floor two====
+{{CreatureList|type=List/Sorted
+ |Rotworm
+ |Ghoul
+ |Stalker
+ |Fire Devil
+}}
+[[File:Ghostlands Second Hole Floor 2.png]]
+
+====Floor three====
+{{CreatureList|type=List/Sorted
+ |Slime
+ |Demon Skeleton
+}}
+[[File:Ghostlands Second Hole Floor 3.png]]
+
+===Third Hole===
+Located {{Mapper Coords|125.223|124.117|7|3|text=here}}
+
+{{CreatureList|type=List/Sorted
+ |Cave Rat
+ |Bat
+ |Poison Spider
+ |Skeleton
+ |Skeleton Warrior
+ |Scorpion
+ |Ghoul
+ |Stalker
+ |Bonelord
+ |Demon Skeleton
+ |Vampire
+ |Giant Spider
+}}
+Note that the vampire isn't reachable (it is on the 5th floor, northeast part of the northern cave in a room behind a wall), and that there's only one Giant Spider, described below.
+
+====Maps of the third cave====
+<gallery mode="nolines">
+File:Ghostlands Third Hole Floor 1.png|first floor
+File:Ghostlands Third Hole Floor 2.png|second floor
+File:Ghostlands Third Hole Floor 3.png|third floor
+File:Ghostlands Third Hole Floor 4.png|fourth floor
+File:Ghostlands Third Hole Floor 5.png|fifth floor
+</gallery>On the third floor you might encounter a passage that's blocked by Energy walls. These can be deactivated by pulling two switches (one near the giant spider and one in the building with the Bonelords) and leads to the [[Isle of the Kings]] Dungeon/[[The Queen of the Banshees Quest]] area.
+
+== Giant Spider ==
+Be careful while hunting in this cave, because there is a room full with poison spiders and some stairs. Down the stairs is a Giant Spider, but once you go down, you can't go up again because it's closed with a gate.
+
+<gallery mode="nolines">
+File:Ghostlands Giant Spider 1.jpg|Beware of this place!
+File:Ghostlands Giant Spider 2.jpg|Galoy being killed by the [[Giant Spider]]
+File:Ghostlands Giant Spider 3.jpg|The hole is the only exit.
+</gallery>
+
+== Miscellaneous ==
+[[File:Ghostlands Slimes.png|thumb|How to get inside the small cave, which contains the third hole. Beware of [[Slimes]].]]
+[[File:Ghostlands Skeleton Warrior.png|thumb|The fourth hole, which is inside a house. Near the house, its a [[Skeleton Warrior]]s spawn.]]
+There's also a very small skeleton cave {{Mapper Coords|125.225|124.68|7|3|text=here}} and a dangerous 4th hole {{Mapper Coords|125.246|124.94|7|3|text=here}} (with [[Stalker]]s, [[Demon Skeleton]]s, [[Ghoul]]s and more.)
+
+=== Illusions and visions ===
+[[A Ghostly Woman]] {{Mapper Coords|125.190|124.65|7|3|text=here}}<br>
+[[Image:Ghostlands A Ghostly Woman.png]]
+
+
+
+[[An Apparition]] {{Mapper Coords|125.200|124.42|7|3|text=here}}<br>
+[[Image:Ghostlands An Apparition.png]]
+
+
+
+'''Rabbit Apparition''' {{Mapper Coords|125.210|124.111|7|3|text=here}}<br>
+[[Image:Ghostlands Rabbit Apparition 1.png]]<br>
+[[Image:Ghostlands Rabbit Apparition 2.png]]
+
+
+'''Hole Apparition''', in the poison spider cave (you can't go down the holes, which are also marked on the map).

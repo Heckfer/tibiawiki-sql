@@ -270,6 +270,58 @@ class HouseTable(Table):
     timestamp = Column(Timestamp, nullable=False)
 
 
+class HuntingPlaceTable(Table, table_name="hunting_place"):
+    """Table to store information about hunting places."""
+    article_id = Column(Integer, primary_key=True)
+    title = Column(Text, unique=True, no_case=True, nullable=False)
+    name = Column(Text, no_case=True, index=True)
+    city = Column(Text, index=True)
+    location = Column(Text)
+    x = Column(Integer)
+    y = Column(Integer)
+    z = Column(Integer)
+    version = Column(Text, index=True)
+    status = Column(Text, default="active", nullable=False)
+    timestamp = Column(Timestamp, nullable=False)
+
+
+class HuntingPlaceCreatureTable(Table, table_name="hunting_place_creature"):
+    """Table to store the creatures found in hunting places."""
+    hunting_place_id = Column(ForeignKey(Integer, "hunting_place", "article_id"), primary_key=True, index=True)
+    creature_id = Column(ForeignKey(Integer, "creature", "article_id"), primary_key=True, index=True)
+    sort_order = Column(Integer, nullable=False)
+
+    @classmethod
+    def get_list_by_hunting_place_id(
+        cls,
+        conn: Connection | Cursor,
+        hunting_place_id: int,
+    ) -> list[Row] | list[dict[str, Any]]:
+        """Get all the creatures of a specific hunting place in order, joining creature titles.
+
+        Args:
+            conn: A connection to the database.
+            hunting_place_id: The article ID of the hunting place.
+
+        Returns:
+            The rows matching the criteria.
+        """
+        creature = CreatureTable.__table__
+        query = (
+            Query.from_(cls.__table__)
+            .select(
+                cls.__table__.hunting_place_id,
+                cls.__table__.creature_id,
+                creature.title.as_("creature_title"),
+                cls.__table__.sort_order,
+            )
+            .join(creature).on(creature.article_id == cls.__table__.creature_id)
+        )
+        return cls.get_list_by_field(
+            conn, "hunting_place_id", hunting_place_id, sort_by="sort_order", base_query=query,
+        )
+
+
 class ImbuementTable(Table):
     """Contains information about imbuements."""
     article_id = Column(Integer, primary_key=True)
