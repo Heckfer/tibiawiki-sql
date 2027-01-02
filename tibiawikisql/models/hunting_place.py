@@ -1,3 +1,4 @@
+import datetime
 from sqlite3 import Connection, Cursor
 from typing import Any
 
@@ -37,8 +38,6 @@ class HuntingPlaceLoot(RowModel, table=HuntingPlaceLootTable):
     """The article id of the item. Unknown until the name used in the article is resolved."""
     item_title: str
     """The title of the item."""
-    sort_order: int
-    """The position of the item in the hunting place's list, starting at 0."""
 
 
 class HuntingPlaceRequirement(RowModel, table=HuntingPlaceRequirementTable):
@@ -71,8 +70,8 @@ class HuntingPlaceImage(RowModel, table=HuntingPlaceImageTable):
     """The article id of the hunting place."""
     sort_order: int
     """The position of the image in the article, starting at 0."""
-    name: str
-    """The name of the file."""
+    name: str | None = None
+    """The name of the file. It is used to download the image, and is not saved in the database."""
     image: bytes | None = Field(None, exclude=True)
     """The bytes of the image. Unknown until it is downloaded."""
 
@@ -80,6 +79,8 @@ class HuntingPlaceImage(RowModel, table=HuntingPlaceImageTable):
 class HuntingPlace(WikiEntry, WithStatus, WithVersion, RowModel, table=HuntingPlaceTable):
     """Represents a place where creatures can be hunted."""
 
+    timestamp: datetime.datetime | None = None
+    """The date of the article's last edit. It is not saved in the database."""
     name: str | None
     """The name of the hunting place."""
     city: str | None

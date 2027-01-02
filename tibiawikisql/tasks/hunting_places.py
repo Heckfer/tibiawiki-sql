@@ -97,13 +97,8 @@ def generate_hunting_place_loot(
         resolved = resolve_titles(names, data_store["items_map"], wiki_client)
         for place in hunting_places:
             item_ids = get_unique_ids((item.item_title for item in place.loot), resolved)
-            for sort_order, item_id in enumerate(item_ids):
-                HuntingPlaceLootTable.insert(
-                    conn,
-                    hunting_place_id=place.article_id,
-                    item_id=item_id,
-                    sort_order=sort_order,
-                )
+            for item_id in item_ids:
+                HuntingPlaceLootTable.insert(conn, hunting_place_id=place.article_id, item_id=item_id)
             saved += len(item_ids)
     report_missing(names - resolved.keys(), "items", echo)
     echo(f"{Fore.GREEN}\tSaved {saved:,} notable items of hunting places in {t.elapsed:.2f} seconds.{Style.RESET_ALL}")
@@ -133,7 +128,6 @@ def generate_hunting_place_images(
                 conn,
                 hunting_place_id=image.hunting_place_id,
                 sort_order=image.sort_order,
-                name=name,
                 image=image_bytes,
             )
 

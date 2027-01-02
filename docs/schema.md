@@ -307,7 +307,6 @@ The generated database has the following tables.
 | loot_rating | `INTEGER`            | How good the loot is, from 1 (very bad) to 5 (very good).                      |
 | version    | `TEXT`                | Client version where this hunting place was implemented.                       |
 | status     | `TEXT` / `NOT NULL`   | The status of the hunting place in game.                                       |
-| timestamp  | `TIMESTAMP`           | ISO 8601 timestamp of the article's last edit.                                 |
 
 Every article has its own row, even when several of them share the same coordinates.
 
@@ -329,7 +328,6 @@ Every article has its own row, even when several of them share the same coordina
 | ---------------- | --------------------- | ------------------------------------------------------------------ |
 | hunting_place_id | `INTEGER` / `PRIMARY` | Id of the hunting place the image belongs to.                      |
 | sort_order       | `INTEGER` / `PRIMARY` | The position in the list of images, starting at 0.                 |
-| name             | `TEXT` / `NOT NULL`   | The name of the file. Several hunting places can use the same one. |
 | image            | `BLOB` / `NOT NULL`   | The bytes of the image.                                            |
 
 Only filled with `-p`/`--include-hunting-place-images`.
@@ -342,7 +340,6 @@ Only filled with `-p`/`--include-hunting-place-images`.
 | ---------------- | ---------------------- | ------------------------------------------------------- |
 | hunting_place_id | `INTEGER` / `PRIMARY`  | Id of the hunting place the item is found in.           |
 | item_id          | `INTEGER` / `PRIMARY`  | Id of the notable item.                                 |
-| sort_order       | `INTEGER` / `NOT NULL` | The position in the list of notable loot, starting at 0. |
 
 
 

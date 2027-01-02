@@ -284,7 +284,6 @@ class HuntingPlaceTable(Table, table_name="hunting_place"):
     loot_rating = Column(Integer)
     version = Column(Text, index=True)
     status = Column(Text, default="active", nullable=False)
-    timestamp = Column(Timestamp, nullable=False)
 
 
 class HuntingPlaceRequirementTable(Table, table_name="hunting_place_requirement"):
@@ -304,7 +303,6 @@ class HuntingPlaceLootTable(Table, table_name="hunting_place_loot"):
     """Table to store the notable loot of hunting places."""
     hunting_place_id = Column(ForeignKey(Integer, "hunting_place", "article_id"), primary_key=True, index=True)
     item_id = Column(ForeignKey(Integer, "item", "article_id"), primary_key=True, index=True)
-    sort_order = Column(Integer, nullable=False)
 
     @classmethod
     def get_list_by_hunting_place_id(
@@ -312,7 +310,7 @@ class HuntingPlaceLootTable(Table, table_name="hunting_place_loot"):
         conn: Connection | Cursor,
         hunting_place_id: int,
     ) -> list[Row] | list[dict[str, Any]]:
-        """Get the notable loot of a specific hunting place in order, joining item titles.
+        """Get the notable loot of a specific hunting place, joining item titles.
 
         Args:
             conn: A connection to the database.
@@ -328,20 +326,16 @@ class HuntingPlaceLootTable(Table, table_name="hunting_place_loot"):
                 cls.__table__.hunting_place_id,
                 cls.__table__.item_id,
                 item.title.as_("item_title"),
-                cls.__table__.sort_order,
             )
             .join(item).on(item.article_id == cls.__table__.item_id)
         )
-        return cls.get_list_by_field(
-            conn, "hunting_place_id", hunting_place_id, sort_by="sort_order", base_query=query,
-        )
+        return cls.get_list_by_field(conn, "hunting_place_id", hunting_place_id, sort_by="item_id", base_query=query)
 
 
 class HuntingPlaceImageTable(Table, table_name="hunting_place_image"):
     """Table to store the maps and pictures of hunting places."""
     hunting_place_id = Column(ForeignKey(Integer, "hunting_place", "article_id"), primary_key=True, index=True)
     sort_order = Column(Integer, primary_key=True)
-    name = Column(Text, nullable=False)
     image = Column(Blob, nullable=False)
 
 

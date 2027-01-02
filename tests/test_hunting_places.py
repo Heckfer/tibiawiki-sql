@@ -106,8 +106,8 @@ class TestHuntingPlaces(unittest.TestCase):
         )
 
         place = HuntingPlace.get_by_title(self.conn, "Cellar")
-        loot = [(item.sort_order, item.item_id, item.item_title) for item in place.loot]
-        self.assertEqual([(0, 21, "Wolf Trophy"), (1, 20, "Rope")], loot)
+        loot = [(item.item_id, item.item_title) for item in place.loot]
+        self.assertEqual([(20, "Rope"), (21, "Wolf Trophy")], loot)
         self.assertIn("Could not find 1 items", output)
         self.assertIn("Nothing", output)
 
@@ -156,8 +156,8 @@ class TestHuntingPlaces(unittest.TestCase):
             )
 
         session.get.assert_called_once_with("https://map?cb=1")
-        rows = self.conn.execute("SELECT hunting_place_id, sort_order, name, image FROM hunting_place_image").fetchall()
-        self.assertEqual([(1, 1, "Cellar Map.png", b"image"), (2, 1, "Cellar Map.png", b"image")], rows)
+        rows = self.conn.execute("SELECT hunting_place_id, sort_order, image FROM hunting_place_image").fetchall()
+        self.assertEqual([(1, 1, b"image"), (2, 1, b"image")], rows)
         output = "\n".join(call.args[0] for call in echo.call_args_list)
         self.assertIn("Could not find 1 images", output)
         self.assertIn("Missing.png", output)

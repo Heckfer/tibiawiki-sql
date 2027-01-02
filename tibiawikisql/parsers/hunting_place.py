@@ -207,8 +207,8 @@ class HuntingPlaceParser(BaseParser):
         ]
         item_names = get_unique_names(normalize_title(get_parameter(infobox, name)) for name in LOOT_PARAMETERS)
         row["loot"] = [
-            HuntingPlaceLoot(hunting_place_id=article.article_id, item_title=name, sort_order=i)
-            for i, name in enumerate(item_names)
+            HuntingPlaceLoot(hunting_place_id=article.article_id, item_title=name)
+            for name in item_names
         ]
         file_names = get_unique_names(normalize_file_name(get_parameter(infobox, name)) for name in IMAGE_PARAMETERS)
         row["images"] = [
